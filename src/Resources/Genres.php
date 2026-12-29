@@ -14,14 +14,14 @@ class Genres extends BaseResource
     public function getMovieList(): GenreCollection
     {
         return $this->connector->send(
-            new GetMovieListRequest()
+            new GetMovieListRequest
         )->dto();
     }
 
     public function getTvList(): GenreCollection
     {
         return $this->connector->send(
-            new GetTvListRequest()
+            new GetTvListRequest
         )->dto();
     }
 }
