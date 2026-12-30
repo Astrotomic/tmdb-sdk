@@ -23,7 +23,6 @@ abstract class TestCase extends \PHPUnit\Framework\TestCase
 
         $dotenv = Dotenv::createImmutable(__DIR__.'/..');
         $dotenv->load();
-        ray($_ENV);
 
         $mock = new MockClient([
             TMDB::class => function (PendingRequest $request): Fixture {
@@ -36,7 +35,11 @@ abstract class TestCase extends \PHPUnit\Framework\TestCase
                             $data = $request->query()->all();
                             ksort($data);
 
-                            return $path->append('/'.http_build_query($data));
+                            return $path->append('/'.preg_replace_callback(
+                                '/[^a-zA-Z0-9-]/',
+                                static fn (array $match): string => '_'.bin2hex($match[0]),
+                                http_build_query($data)
+                            ));
                         }
                     );
 

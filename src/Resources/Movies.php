@@ -46,28 +46,28 @@ class Movies extends BaseResource
     public function getNowPlaying(): MovieCollection
     {
         return $this->connector->send(
-            new GetNowPlayingRequest()
+            new GetNowPlayingRequest
         )->dto();
     }
 
     public function getPopular(): MovieCollection
     {
         return $this->connector->send(
-            new GetPopularRequest()
+            new GetPopularRequest
         )->dto();
     }
 
     public function getTopRated(): MovieCollection
     {
         return $this->connector->send(
-            new GetTopRatedRequest()
+            new GetTopRatedRequest
         )->dto();
     }
 
     public function getUpcoming(): MovieCollection
     {
         return $this->connector->send(
-            new GetUpcomingRequest()
+            new GetUpcomingRequest
         )->dto();
     }
 

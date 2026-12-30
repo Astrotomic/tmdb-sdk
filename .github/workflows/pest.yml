@@ -2,6 +2,8 @@ name: pest
 
 on:
   push:
+    branches: [main]
+  pull_request:
 
 jobs:
   pest:
