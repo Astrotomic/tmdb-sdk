@@ -7,13 +7,14 @@ on:
   
 jobs:
   composer:
-    name: P${{ matrix.php }} - ${{ matrix.dependency-version }}
+    name: P${{ matrix.php }} - Illuminate ${{ matrix.illuminate }} - ${{ matrix.dependency-version }}
     timeout-minutes: 5
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        php: [ '8.3', '8.2' ]
+        php: [ '8.3', '8.4', '8.5', '8.6' ]
+        illuminate: [ '12', '13' ]
         dependency-version: [ 'prefer-lowest', 'prefer-stable' ]
     steps:
       - uses: actions/checkout@v7
@@ -23,4 +24,5 @@ jobs:
           extensions: curl, json
           coverage: none
       - run: composer validate --strict
-      - run: composer update --${{ matrix.dependency-version }} --prefer-dist --no-progress --no-interaction --no-suggest
+      - run: composer require --no-update "illuminate/collections:^${{ matrix.illuminate }}.0" "illuminate/contracts:^${{ matrix.illuminate }}.0" "illuminate/support:^${{ matrix.illuminate }}.0"
+      - run: composer update --${{ matrix.dependency-version }} --prefer-dist --no-progress --no-interaction
