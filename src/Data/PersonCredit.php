@@ -8,6 +8,7 @@ use Astrotomic\Tmdb\Enums\Department;
 use Astrotomic\Tmdb\Enums\Gender;
 use Astrotomic\Tmdb\Enums\Job;
 use Astrotomic\Tmdb\Images\Poster;
+use Astrotomic\Tmdb\Support\Payload;
 
 readonly class PersonCredit
 {
@@ -31,20 +32,20 @@ readonly class PersonCredit
     public static function fromArray(array $data): self
     {
         return new static(
-            adult: $data['adult'] ?? null,
-            id: $data['id'],
-            job: empty($data['job']) ? null : Job::from($data['job']),
-            department: empty($data['department']) ? null : Department::from($data['department']),
-            knownForDepartment: empty($data['known_for_department']) ? null : Department::from($data['known_for_department']),
-            creditId: $data['credit_id'],
-            name: $data['name'],
-            originalName: $data['original_name'],
-            gender: Gender::from($data['gender']),
-            profilePath: $data['profile_path'],
-            popularity: $data['popularity'] ?? null,
-            castId: $data['cast_id'] ?? null,
-            character: $data['character'] ?? null,
-            order: $data['order'] ?? null,
+            adult: Payload::nullableBoolean($data['adult'] ?? null),
+            id: Payload::integer($data['id']),
+            job: empty($data['job']) ? null : Job::from(Payload::enumValue($data['job'])),
+            department: empty($data['department']) ? null : Department::from(Payload::enumValue($data['department'])),
+            knownForDepartment: empty($data['known_for_department']) ? null : Department::from(Payload::enumValue($data['known_for_department'])),
+            creditId: Payload::string($data['credit_id']),
+            name: Payload::string($data['name']),
+            originalName: Payload::string($data['original_name']),
+            gender: Gender::from(Payload::enumValue($data['gender'])),
+            profilePath: Payload::nullableString($data['profile_path']),
+            popularity: Payload::nullableNumber($data['popularity'] ?? null),
+            castId: Payload::nullableInteger($data['cast_id'] ?? null),
+            character: Payload::nullableString($data['character'] ?? null),
+            order: Payload::nullableInteger($data['order'] ?? null),
         );
     }
 

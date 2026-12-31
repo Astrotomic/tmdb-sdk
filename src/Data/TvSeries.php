@@ -15,6 +15,7 @@ use Astrotomic\Tmdb\Enums\TvSeriesStatus;
 use Astrotomic\Tmdb\Enums\TvSeriesType;
 use Astrotomic\Tmdb\Images\Backdrop;
 use Astrotomic\Tmdb\Images\Poster;
+use Astrotomic\Tmdb\Support\Payload;
 use Carbon\CarbonImmutable;
 use Carbon\CarbonInterval;
 
@@ -63,38 +64,38 @@ readonly class TvSeries
     public static function fromArray(array $data): self
     {
         return new static(
-            adult: $data['adult'],
-            backdropPath: $data['backdrop_path'],
-            createdBy: PersonCreditCollection::fromArray($data['created_by'] ?? null),
-            episodeRuntime: array_map(fn (int $minutes) => CarbonInterval::minutes($minutes)->cascade(), $data['episode_run_time']),
-            firstAirDate: empty($data['first_air_date']) ? null : CarbonImmutable::parse($data['first_air_date']),
-            genres: GenreCollection::fromArray($data['genres'] ?? null),
-            homepage: $data['homepage'] ?? null,
-            id: $data['id'],
-            inProduction: $data['in_production'],
-            languages: $data['languages'],
-            lastAirDate: empty($data['last_air_date']) ? null : CarbonImmutable::parse($data['last_air_date']),
-            lastEpisodeToAir: empty($data['last_episode_to_air']) ? null : TvEpisode::fromArray($data['last_episode_to_air']),
-            name: $data['name'],
-            nextEpisodeToAir: empty($data['next_episode_to_air']) ? null : TvEpisode::fromArray($data['next_episode_to_air']),
-            networks: NetworkCollection::fromArray($data['networks'] ?? null),
-            numberOfEpisodes: $data['number_of_episodes'],
-            numberOfSeasons: $data['number_of_seasons'],
-            originCountry: $data['origin_country'],
-            originalLanguage: $data['original_language'],
-            originalName: $data['original_name'],
-            overview: $data['overview'],
-            popularity: $data['popularity'],
-            posterPath: $data['poster_path'],
-            productionCompanies: CompanyCollection::fromArray($data['production_companies'] ?? null),
-            productionCountries: CountryCollection::fromArray($data['production_countries'] ?? null),
-            seasons: TvSeasonCollection::fromArray($data['seasons'] ?? null),
-            spokenLanguages: LanguageCollection::fromArray($data['spoken_languages'] ?? null),
-            status: empty($data['status']) ? null : TvSeriesStatus::from($data['status']),
-            tagline: $data['tagline'] ?? null,
-            type: empty($data['type']) ? null : TvSeriesType::from($data['type']),
-            voteAverage: $data['vote_average'],
-            voteCount: $data['vote_count'],
+            adult: Payload::boolean($data['adult']),
+            backdropPath: Payload::nullableString($data['backdrop_path']),
+            createdBy: PersonCreditCollection::fromArray(Payload::rows($data['created_by'] ?? null)),
+            episodeRuntime: array_map(fn (int $minutes) => CarbonInterval::minutes($minutes)->cascade(), Payload::integers($data['episode_run_time'])),
+            firstAirDate: empty($data['first_air_date']) ? null : CarbonImmutable::parse(Payload::string($data['first_air_date'])),
+            genres: GenreCollection::fromArray(Payload::rows($data['genres'] ?? null)),
+            homepage: Payload::nullableString($data['homepage'] ?? null),
+            id: Payload::integer($data['id']),
+            inProduction: Payload::boolean($data['in_production']),
+            languages: Payload::strings($data['languages']),
+            lastAirDate: empty($data['last_air_date']) ? null : CarbonImmutable::parse(Payload::string($data['last_air_date'])),
+            lastEpisodeToAir: empty($data['last_episode_to_air']) ? null : TvEpisode::fromArray(Payload::arrayValue($data['last_episode_to_air'])),
+            name: Payload::string($data['name']),
+            nextEpisodeToAir: empty($data['next_episode_to_air']) ? null : TvEpisode::fromArray(Payload::arrayValue($data['next_episode_to_air'])),
+            networks: NetworkCollection::fromArray(Payload::rows($data['networks'] ?? null)),
+            numberOfEpisodes: Payload::integer($data['number_of_episodes']),
+            numberOfSeasons: Payload::integer($data['number_of_seasons']),
+            originCountry: Payload::strings($data['origin_country']),
+            originalLanguage: Payload::string($data['original_language']),
+            originalName: Payload::string($data['original_name']),
+            overview: Payload::nullableString($data['overview']),
+            popularity: Payload::number($data['popularity']),
+            posterPath: Payload::nullableString($data['poster_path']),
+            productionCompanies: CompanyCollection::fromArray(Payload::rows($data['production_companies'] ?? null)),
+            productionCountries: CountryCollection::fromArray(Payload::rows($data['production_countries'] ?? null)),
+            seasons: TvSeasonCollection::fromArray(Payload::rows($data['seasons'] ?? null)),
+            spokenLanguages: LanguageCollection::fromArray(Payload::rows($data['spoken_languages'] ?? null)),
+            status: empty($data['status']) ? null : TvSeriesStatus::from(Payload::enumValue($data['status'])),
+            tagline: Payload::nullableString($data['tagline'] ?? null),
+            type: empty($data['type']) ? null : TvSeriesType::from(Payload::enumValue($data['type'])),
+            voteAverage: Payload::number($data['vote_average']),
+            voteCount: Payload::integer($data['vote_count']),
         );
     }
 

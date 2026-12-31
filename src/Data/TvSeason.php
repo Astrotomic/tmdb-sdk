@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Astrotomic\Tmdb\Data;
 
 use Astrotomic\Tmdb\Images\Poster;
+use Astrotomic\Tmdb\Support\Payload;
 use Carbon\CarbonImmutable;
 
 readonly class TvSeason
@@ -23,14 +24,14 @@ readonly class TvSeason
     public static function fromArray(array $data): self
     {
         return new static(
-            airDate: empty($data['air_date']) ? null : CarbonImmutable::parse($data['air_date']),
-            episodeCount: $data['episode_count'],
-            id: $data['id'],
-            name: $data['name'],
-            overview: $data['overview'],
-            posterPath: $data['poster_path'],
-            seasonNumber: $data['season_number'],
-            voteAverage: $data['vote_average'],
+            airDate: empty($data['air_date']) ? null : CarbonImmutable::parse(Payload::string($data['air_date'])),
+            episodeCount: Payload::integer($data['episode_count']),
+            id: Payload::integer($data['id']),
+            name: Payload::string($data['name']),
+            overview: Payload::nullableString($data['overview']),
+            posterPath: Payload::nullableString($data['poster_path']),
+            seasonNumber: Payload::integer($data['season_number']),
+            voteAverage: Payload::number($data['vote_average']),
         );
     }
 
