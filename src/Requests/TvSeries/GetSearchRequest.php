@@ -18,7 +18,7 @@ class GetSearchRequest extends Request implements Paginatable
 
     protected Method $method = Method::GET;
 
-    public function __construct(public readonly string $query, public readonly bool $includeAdult = false, public readonly ?int $firstAirDateYear = null, public readonly ?int $year = null, public readonly ?int $page = null) {}
+    public function __construct(public readonly string $search, public readonly bool $includeAdult = false, public readonly ?int $firstAirDateYear = null, public readonly ?int $year = null, public readonly ?int $page = null) {}
 
     public function resolveEndpoint(): string
     {
@@ -28,7 +28,7 @@ class GetSearchRequest extends Request implements Paginatable
     public function defaultQuery(): array
     {
         return array_filter([
-            'query' => $this->query,
+            'query' => $this->search,
             'include_adult' => $this->includeAdult,
             'first_air_date_year' => $this->firstAirDateYear,
             'year' => $this->year,
