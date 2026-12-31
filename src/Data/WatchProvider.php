@@ -9,11 +9,15 @@ use Astrotomic\Tmdb\Support\Type;
 
 readonly class WatchProvider
 {
+    /**
+     * @param  array<array-key, int>  $displayPriorities
+     */
     final public function __construct(
         public int $providerId,
         public string $providerName,
         public int $displayPriority,
         public string $logoPath,
+        public array $displayPriorities = [],
     ) {}
 
     public static function fromArray(array $data): self
@@ -23,6 +27,7 @@ readonly class WatchProvider
             providerName: Type::string($data['provider_name']),
             displayPriority: Type::integer($data['display_priority']),
             logoPath: Type::string($data['logo_path']),
+            displayPriorities: Type::integers($data['display_priorities'] ?? []),
         );
     }
 

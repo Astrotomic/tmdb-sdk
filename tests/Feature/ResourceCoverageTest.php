@@ -31,6 +31,9 @@ use Astrotomic\Tmdb\Data\ReleaseDateList;
 use Astrotomic\Tmdb\Data\ScreenedEpisodeList;
 use Astrotomic\Tmdb\Data\TranslationList;
 use Astrotomic\Tmdb\Data\TvSeries;
+use Astrotomic\Tmdb\Enums\MovieAppendToResponse;
+use Astrotomic\Tmdb\Enums\PersonAppendToResponse;
+use Astrotomic\Tmdb\Enums\TvSeriesAppendToResponse;
 use Astrotomic\Tmdb\TMDB;
 use Illuminate\Support\Collection;
 use InvalidArgumentException;
@@ -164,6 +167,72 @@ final class ResourceCoverageTest extends TestCase
         $this->expectException(InvalidArgumentException::class);
 
         (new TMDB('test-token'))->movies()->addRating(42, 7.3);
+    }
+
+    #[DataProvider('appends')]
+    public function test_appended_subresource(string $resource, string $root, MovieAppendToResponse|PersonAppendToResponse|TvSeriesAppendToResponse $append, string $base, string $property, string $sample): void
+    {
+        $tmdb = new TMDB('test-token');
+        $tmdb->withMockClient(new MockClient([
+            TMDB::class => static function (PendingRequest $request) use ($root, $append, $base, $sample): MockResponse {
+                self::assertSame('/3/'.$root.'/42', parse_url($request->getUrl(), PHP_URL_PATH));
+                self::assertSame($append->value, $request->query()->get('append_to_response'));
+
+                return MockResponse::make(self::payload($base) + [$append->value => self::payload($sample)], 200);
+            },
+        ]));
+
+        $details = $tmdb->{$resource}()->getDetails(42, $append);
+        self::assertNotNull($details->{$property});
+
+        if ($details->{$property} instanceof Collection) {
+            self::assertCount(1, $details->{$property});
+        }
+    }
+
+    public static function appends(): iterable
+    {
+        yield 'movies.VIDEOS' => ['movies', 'movie', MovieAppendToResponse::VIDEOS, 'movie', 'videos', 'videos'];
+        yield 'movies.CREDITS' => ['movies', 'movie', MovieAppendToResponse::CREDITS, 'movie', 'credits', 'credits'];
+        yield 'movies.EXTERNAL_IDS' => ['movies', 'movie', MovieAppendToResponse::EXTERNAL_IDS, 'movie', 'externalIds', 'externalIds'];
+        yield 'movies.ALTERNATIVE_TITLES' => ['movies', 'movie', MovieAppendToResponse::ALTERNATIVE_TITLES, 'movie', 'alternativeTitles', 'movieTitles'];
+        yield 'movies.ACCOUNT_STATES' => ['movies', 'movie', MovieAppendToResponse::ACCOUNT_STATES, 'movie', 'accountStates', 'accountStates'];
+        yield 'movies.CHANGES' => ['movies', 'movie', MovieAppendToResponse::CHANGES, 'movie', 'changes', 'changes'];
+        yield 'movies.IMAGES' => ['movies', 'movie', MovieAppendToResponse::IMAGES, 'movie', 'images', 'images'];
+        yield 'movies.KEYWORDS' => ['movies', 'movie', MovieAppendToResponse::KEYWORDS, 'movie', 'keywords', 'keywords'];
+        yield 'movies.LISTS' => ['movies', 'movie', MovieAppendToResponse::LISTS, 'movie', 'lists', 'lists'];
+        yield 'movies.REVIEWS' => ['movies', 'movie', MovieAppendToResponse::REVIEWS, 'movie', 'reviews', 'reviews'];
+        yield 'movies.TRANSLATIONS' => ['movies', 'movie', MovieAppendToResponse::TRANSLATIONS, 'movie', 'translations', 'translations'];
+        yield 'movies.WATCH_PROVIDERS' => ['movies', 'movie', MovieAppendToResponse::WATCH_PROVIDERS, 'movie', 'watchProviders', 'watchProviders'];
+        yield 'movies.RELEASE_DATES' => ['movies', 'movie', MovieAppendToResponse::RELEASE_DATES, 'movie', 'releaseDates', 'releaseDates'];
+        yield 'movies.SIMILAR' => ['movies', 'movie', MovieAppendToResponse::SIMILAR, 'movie', 'similar', 'movies'];
+        yield 'movies.RECOMMENDATIONS' => ['movies', 'movie', MovieAppendToResponse::RECOMMENDATIONS, 'movie', 'recommendations', 'movies'];
+        yield 'tvSeries.VIDEOS' => ['tvSeries', 'tv', TvSeriesAppendToResponse::VIDEOS, 'tvDetails', 'videos', 'videos'];
+        yield 'tvSeries.CREDITS' => ['tvSeries', 'tv', TvSeriesAppendToResponse::CREDITS, 'tvDetails', 'credits', 'credits'];
+        yield 'tvSeries.EXTERNAL_IDS' => ['tvSeries', 'tv', TvSeriesAppendToResponse::EXTERNAL_IDS, 'tvDetails', 'externalIds', 'externalIds'];
+        yield 'tvSeries.ALTERNATIVE_TITLES' => ['tvSeries', 'tv', TvSeriesAppendToResponse::ALTERNATIVE_TITLES, 'tvDetails', 'alternativeTitles', 'tvTitles'];
+        yield 'tvSeries.ACCOUNT_STATES' => ['tvSeries', 'tv', TvSeriesAppendToResponse::ACCOUNT_STATES, 'tvDetails', 'accountStates', 'accountStates'];
+        yield 'tvSeries.CHANGES' => ['tvSeries', 'tv', TvSeriesAppendToResponse::CHANGES, 'tvDetails', 'changes', 'changes'];
+        yield 'tvSeries.IMAGES' => ['tvSeries', 'tv', TvSeriesAppendToResponse::IMAGES, 'tvDetails', 'images', 'images'];
+        yield 'tvSeries.KEYWORDS' => ['tvSeries', 'tv', TvSeriesAppendToResponse::KEYWORDS, 'tvDetails', 'keywords', 'tvKeywords'];
+        yield 'tvSeries.LISTS' => ['tvSeries', 'tv', TvSeriesAppendToResponse::LISTS, 'tvDetails', 'lists', 'lists'];
+        yield 'tvSeries.REVIEWS' => ['tvSeries', 'tv', TvSeriesAppendToResponse::REVIEWS, 'tvDetails', 'reviews', 'reviews'];
+        yield 'tvSeries.TRANSLATIONS' => ['tvSeries', 'tv', TvSeriesAppendToResponse::TRANSLATIONS, 'tvDetails', 'translations', 'translations'];
+        yield 'tvSeries.WATCH_PROVIDERS' => ['tvSeries', 'tv', TvSeriesAppendToResponse::WATCH_PROVIDERS, 'tvDetails', 'watchProviders', 'watchProviders'];
+        yield 'tvSeries.AGGREGATE_CREDITS' => ['tvSeries', 'tv', TvSeriesAppendToResponse::AGGREGATE_CREDITS, 'tvDetails', 'aggregateCredits', 'aggregateCredits'];
+        yield 'tvSeries.CONTENT_RATINGS' => ['tvSeries', 'tv', TvSeriesAppendToResponse::CONTENT_RATINGS, 'tvDetails', 'contentRatings', 'contentRatings'];
+        yield 'tvSeries.EPISODE_GROUPS' => ['tvSeries', 'tv', TvSeriesAppendToResponse::EPISODE_GROUPS, 'tvDetails', 'episodeGroups', 'episodeGroups'];
+        yield 'tvSeries.SCREENED_THEATRICALLY' => ['tvSeries', 'tv', TvSeriesAppendToResponse::SCREENED_THEATRICALLY, 'tvDetails', 'screenedTheatrically', 'screened'];
+        yield 'tvSeries.SIMILAR' => ['tvSeries', 'tv', TvSeriesAppendToResponse::SIMILAR, 'tvDetails', 'similar', 'tvList'];
+        yield 'tvSeries.RECOMMENDATIONS' => ['tvSeries', 'tv', TvSeriesAppendToResponse::RECOMMENDATIONS, 'tvDetails', 'recommendations', 'tvList'];
+        yield 'people.CHANGES' => ['people', 'person', PersonAppendToResponse::CHANGES, 'person', 'changes', 'changes'];
+        yield 'people.COMBINED_CREDITS' => ['people', 'person', PersonAppendToResponse::COMBINED_CREDITS, 'person', 'combinedCredits', 'filmography'];
+        yield 'people.EXTERNAL_IDS' => ['people', 'person', PersonAppendToResponse::EXTERNAL_IDS, 'person', 'externalIds', 'externalIds'];
+        yield 'people.IMAGES' => ['people', 'person', PersonAppendToResponse::IMAGES, 'person', 'images', 'images'];
+        yield 'people.MOVIE_CREDITS' => ['people', 'person', PersonAppendToResponse::MOVIE_CREDITS, 'person', 'movieCredits', 'filmography'];
+        yield 'people.TAGGED_IMAGES' => ['people', 'person', PersonAppendToResponse::TAGGED_IMAGES, 'person', 'taggedImages', 'taggedImages'];
+        yield 'people.TRANSLATIONS' => ['people', 'person', PersonAppendToResponse::TRANSLATIONS, 'person', 'translations', 'translations'];
+        yield 'people.TV_CREDITS' => ['people', 'person', PersonAppendToResponse::TV_CREDITS, 'person', 'tvCredits', 'filmography'];
     }
 
     private static function payload(string $sample): array

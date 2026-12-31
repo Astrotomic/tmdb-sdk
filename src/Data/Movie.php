@@ -22,6 +22,9 @@ use Carbon\CarbonInterval;
 
 readonly class Movie
 {
+    /**
+     * @param  array<array-key, int>  $genreIds
+     */
     final public function __construct(
         public bool $adult,
         public ?string $backdropPath,
@@ -63,6 +66,7 @@ readonly class Movie
         public ?ReleaseDateList $releaseDates = null,
         public ?MovieCollection $similar = null,
         public ?MovieCollection $recommendations = null,
+        public array $genreIds = [],
     ) {}
 
     public static function fromArray(array $data): self
@@ -108,6 +112,7 @@ readonly class Movie
             releaseDates: isset($data['release_dates']) ? ReleaseDateList::fromArray(Type::arrayValue($data['release_dates']) + ['id' => $data['id']]) : null,
             similar: isset($data['similar']) ? MovieCollection::fromArray(Type::rows(Type::arrayValue($data['similar'])['results'] ?? null)) : null,
             recommendations: isset($data['recommendations']) ? MovieCollection::fromArray(Type::rows(Type::arrayValue($data['recommendations'])['results'] ?? null)) : null,
+            genreIds: Type::integers($data['genre_ids'] ?? []),
         );
     }
 
