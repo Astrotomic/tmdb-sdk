@@ -12,7 +12,7 @@ use Stringable;
 
 abstract class Image implements Arrayable, Htmlable, Jsonable, JsonSerializable, Stringable
 {
-    public const SIZE_ORIGINAL = null;
+    public const null SIZE_ORIGINAL = null;
 
     protected ?int $size = null;
 

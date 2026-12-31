@@ -19,3 +19,7 @@ services:
         class: Tests\Rules\ArchitectureRule
         tags:
             - phpstan.rules.rule
+    -
+        class: Tests\Rules\TypedClassConstantRule
+        tags:
+            - phpstan.rules.rule
