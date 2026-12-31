@@ -16,13 +16,13 @@ use Illuminate\Support\Collection as IlluminateCollection;
 class VideoCollection extends IlluminateCollection
 {
     /**
-     * @param  array<TKey, array> $data
+     * @param  array<TKey, array>  $data
      * @return self<TKey, TValue>
      */
     public static function fromArray(?array $data): self
     {
         return new static(array_map(
-            fn (array $item): Video => Video::fromArray($item),
+            Video::fromArray(...),
             $data ?? []
         ));
     }

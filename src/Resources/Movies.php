@@ -8,6 +8,7 @@ use Astrotomic\Tmdb\Collections\CountryWatchProviderCollection;
 use Astrotomic\Tmdb\Collections\MovieCollection;
 use Astrotomic\Tmdb\Data\CreditList;
 use Astrotomic\Tmdb\Data\Movie;
+use Astrotomic\Tmdb\Enums\MovieAppendToResponse;
 use Astrotomic\Tmdb\Requests\Movies\GetCreditsRequest;
 use Astrotomic\Tmdb\Requests\Movies\GetDetailsRequest;
 use Astrotomic\Tmdb\Requests\Movies\GetNowPlayingRequest;
@@ -23,10 +24,10 @@ use Saloon\Http\BaseResource;
 
 class Movies extends BaseResource
 {
-    public function getDetails(int $id, ?string $append_to_response = null): Movie
+    public function getDetails(int $id, MovieAppendToResponse ...$appendToResponse): Movie
     {
         return Type::dto($this->connector->send(
-            new GetDetailsRequest($id, $append_to_response)
+            new GetDetailsRequest($id, ...$appendToResponse)
         )->dto(), Movie::class);
     }
 
