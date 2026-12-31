@@ -94,7 +94,7 @@ final class Type
      */
     public static function countries(mixed $value): array
     {
-        return array_map(static fn (string $code): Country => Country::fromApi($code), self::strings($value));
+        return array_map(Country::fromApi(...), self::strings($value));
     }
 
     /**
@@ -114,7 +114,7 @@ final class Type
      */
     public static function languages(mixed $value): array
     {
-        return array_map(static fn (string $code): Language => Language::fromApi($code), self::strings($value));
+        return array_map(Language::fromApi(...), self::strings($value));
     }
 
     /**

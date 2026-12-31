@@ -14,7 +14,9 @@ use Stringable;
 
 final readonly class Country implements JsonSerializable, Stringable
 {
-    /** @param list<string> $currencies */
+    /**
+     * @param  list<string>  $currencies
+     */
     private function __construct(
         public string $alpha2,
         public ?string $name,
