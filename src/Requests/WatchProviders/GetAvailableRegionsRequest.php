@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Astrotomic\Tmdb\Requests\WatchProviders;
 
 use Astrotomic\Tmdb\Collections\RegionCollection;
-use Astrotomic\Tmdb\Support\Payload;
+use Astrotomic\Tmdb\Support\Type;
 use Saloon\Enums\Method;
 use Saloon\Http\Request;
 use Saloon\Http\Response;
@@ -27,6 +27,6 @@ class GetAvailableRegionsRequest extends Request
 
     public function createDtoFromResponse(Response $response): RegionCollection
     {
-        return RegionCollection::fromArray(Payload::rows($response->json('results')));
+        return RegionCollection::fromArray(Type::rows($response->json('results')));
     }
 }
