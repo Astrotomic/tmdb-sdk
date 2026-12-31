@@ -6,6 +6,7 @@ namespace Astrotomic\Tmdb\Requests\WatchProviders;
 
 use Astrotomic\Tmdb\Collections\WatchProviderCollection;
 use Astrotomic\Tmdb\Support\Type;
+use Astrotomic\Tmdb\Values\Country;
 use Saloon\Enums\Method;
 use Saloon\Http\Request;
 use Saloon\Http\Response;
@@ -20,11 +21,11 @@ class GetTvProvidersRequest extends Request
 
     protected Method $method = Method::GET;
 
-    public function __construct(public readonly ?string $watchRegion = null) {}
+    public function __construct(public readonly ?Country $watchRegion = null) {}
 
     public function defaultQuery(): array
     {
-        return $this->watchRegion === null ? [] : ['watch_region' => $this->watchRegion];
+        return $this->watchRegion === null ? [] : ['watch_region' => $this->watchRegion->alpha2];
     }
 
     public function resolveEndpoint(): string

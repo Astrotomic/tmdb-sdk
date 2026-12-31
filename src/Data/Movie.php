@@ -17,6 +17,7 @@ use Astrotomic\Tmdb\Enums\MovieStatus;
 use Astrotomic\Tmdb\Images\Backdrop;
 use Astrotomic\Tmdb\Images\Poster;
 use Astrotomic\Tmdb\Support\Type;
+use Astrotomic\Tmdb\Values\Language as LanguageValue;
 use Carbon\CarbonImmutable;
 use Carbon\CarbonInterval;
 
@@ -34,7 +35,7 @@ readonly class Movie
         public ?string $homepage,
         public int $id,
         public ?string $imdbId,
-        public string $originalLanguage,
+        public ?LanguageValue $originalLanguage,
         public string $originalTitle,
         public ?string $overview,
         public ?float $popularity,
@@ -80,7 +81,7 @@ readonly class Movie
             homepage: Type::string($data['homepage'] ?? null, nullable: true),
             id: Type::integer($data['id']),
             imdbId: Type::string($data['imdb_id'] ?? null, nullable: true),
-            originalLanguage: Type::string($data['original_language']),
+            originalLanguage: Type::language($data['original_language'] ?? null, nullable: true),
             originalTitle: Type::string($data['original_title']),
             overview: Type::string($data['overview'], nullable: true),
             popularity: Type::number($data['popularity'] ?? null, nullable: true),

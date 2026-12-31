@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Astrotomic\Tmdb\Data;
 
 use Astrotomic\Tmdb\Support\Type;
+use Astrotomic\Tmdb\Values\Country as CountryValue;
+use Astrotomic\Tmdb\Values\Language as LanguageValue;
 use Carbon\CarbonImmutable;
 
 readonly class ChangeItem
@@ -13,8 +15,8 @@ readonly class ChangeItem
         public string $id,
         public string $action,
         public CarbonImmutable $time,
-        public ?string $iso639,
-        public ?string $iso3166,
+        public ?LanguageValue $iso639,
+        public ?CountryValue $iso3166,
         public mixed $value,
         public mixed $originalValue,
     ) {}
@@ -25,8 +27,8 @@ readonly class ChangeItem
             id: Type::string($data['id']),
             action: Type::string($data['action']),
             time: CarbonImmutable::parse(Type::string($data['time'])),
-            iso639: Type::string($data['iso_639_1'] ?? null, nullable: true),
-            iso3166: Type::string($data['iso_3166_1'] ?? null, nullable: true),
+            iso639: Type::language($data['iso_639_1'] ?? null, nullable: true),
+            iso3166: Type::country($data['iso_3166_1'] ?? null, nullable: true),
             value: $data['value'] ?? null,
             originalValue: $data['original_value'] ?? null,
         );

@@ -21,6 +21,8 @@ use Astrotomic\Tmdb\Enums\TvSeriesType;
 use Astrotomic\Tmdb\Images\Backdrop;
 use Astrotomic\Tmdb\Images\Poster;
 use Astrotomic\Tmdb\Support\Type;
+use Astrotomic\Tmdb\Values\Country as CountryValue;
+use Astrotomic\Tmdb\Values\Language as LanguageValue;
 use Carbon\CarbonImmutable;
 use Carbon\CarbonInterval;
 
@@ -28,8 +30,8 @@ readonly class TvSeries
 {
     /**
      * @param  array<array-key, CarbonInterval>  $episodeRuntime
-     * @param  array<array-key, string>  $originCountry
-     * @param  array<array-key, string>  $languages
+     * @param  array<array-key, CountryValue>  $originCountry
+     * @param  array<array-key, LanguageValue>  $languages
      */
     final public function __construct(
         public bool $adult,
@@ -50,7 +52,7 @@ readonly class TvSeries
         public int $numberOfEpisodes,
         public int $numberOfSeasons,
         public array $originCountry,
-        public string $originalLanguage,
+        public ?LanguageValue $originalLanguage,
         public string $originalName,
         public ?string $overview,
         public float $popularity,
@@ -96,7 +98,7 @@ readonly class TvSeries
             homepage: Type::string($data['homepage'] ?? null, nullable: true),
             id: Type::integer($data['id']),
             inProduction: Type::boolean($data['in_production']),
-            languages: Type::strings($data['languages']),
+            languages: Type::languages($data['languages']),
             lastAirDate: empty($data['last_air_date']) ? null : CarbonImmutable::parse(Type::string($data['last_air_date'])),
             lastEpisodeToAir: empty($data['last_episode_to_air']) ? null : TvEpisode::fromArray(Type::arrayValue($data['last_episode_to_air'])),
             name: Type::string($data['name']),
@@ -104,8 +106,8 @@ readonly class TvSeries
             networks: NetworkCollection::fromArray(Type::rows($data['networks'] ?? null)),
             numberOfEpisodes: Type::integer($data['number_of_episodes']),
             numberOfSeasons: Type::integer($data['number_of_seasons']),
-            originCountry: Type::strings($data['origin_country']),
-            originalLanguage: Type::string($data['original_language']),
+            originCountry: Type::countries($data['origin_country']),
+            originalLanguage: Type::language($data['original_language'] ?? null, nullable: true),
             originalName: Type::string($data['original_name']),
             overview: Type::string($data['overview'], nullable: true),
             popularity: Type::number($data['popularity']),

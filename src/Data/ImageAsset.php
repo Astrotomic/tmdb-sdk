@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Astrotomic\Tmdb\Data;
 
 use Astrotomic\Tmdb\Support\Type;
+use Astrotomic\Tmdb\Values\Language as LanguageValue;
 
 readonly class ImageAsset
 {
@@ -13,7 +14,7 @@ readonly class ImageAsset
         public int $width,
         public int $height,
         public float $aspectRatio,
-        public ?string $iso639,
+        public ?LanguageValue $iso639,
         public ?float $voteAverage,
         public ?int $voteCount,
         public ?string $fileType,
@@ -26,7 +27,7 @@ readonly class ImageAsset
             width: Type::integer($data['width']),
             height: Type::integer($data['height']),
             aspectRatio: Type::number($data['aspect_ratio']),
-            iso639: Type::string($data['iso_639_1'] ?? null, nullable: true),
+            iso639: Type::language($data['iso_639_1'] ?? null, nullable: true),
             voteAverage: Type::number($data['vote_average'] ?? null, nullable: true),
             voteCount: Type::integer($data['vote_count'] ?? null, nullable: true),
             fileType: Type::string($data['file_type'] ?? null, nullable: true),

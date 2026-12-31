@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Astrotomic\Tmdb\Requests\Movies;
 
 use Astrotomic\Tmdb\Data\AlternativeTitle;
+use Astrotomic\Tmdb\Values\Country;
 use Saloon\Enums\Method;
 use Saloon\Http\Request;
 use Saloon\Http\Response;
@@ -16,7 +17,7 @@ class GetAlternativeTitlesRequest extends Request
 
     protected Method $method = Method::GET;
 
-    public function __construct(public readonly int $id, public readonly ?string $country = null) {}
+    public function __construct(public readonly int $id, public readonly ?Country $country = null) {}
 
     public function resolveEndpoint(): string
     {
@@ -26,7 +27,7 @@ class GetAlternativeTitlesRequest extends Request
     public function defaultQuery(): array
     {
         return array_filter([
-            'country' => $this->country,
+            'country' => $this->country?->alpha2,
         ], static fn (mixed $value): bool => $value !== null);
     }
 

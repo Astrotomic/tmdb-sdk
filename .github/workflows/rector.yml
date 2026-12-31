@@ -13,7 +13,7 @@ jobs:
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.5'
-          extensions: curl, json
+          extensions: curl, intl, json, mbstring
           coverage: none
       - run: composer install --prefer-dist --no-progress --no-interaction
       - run: vendor/bin/rector process --dry-run

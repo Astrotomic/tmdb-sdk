@@ -13,6 +13,8 @@ use Astrotomic\Tmdb\Requests\Collections\GetImagesRequest;
 use Astrotomic\Tmdb\Requests\Collections\GetSearchRequest;
 use Astrotomic\Tmdb\Requests\Collections\GetTranslationsRequest;
 use Astrotomic\Tmdb\Support\Type;
+use Astrotomic\Tmdb\Values\Language;
+use Astrotomic\Tmdb\Values\Locale;
 use Saloon\Http\BaseResource;
 
 class Collections extends BaseResource
@@ -31,10 +33,10 @@ class Collections extends BaseResource
         )->dto(), CollectionCollection::class);
     }
 
-    public function getImages(int $id, ?string $includeImageLanguage = null): ImageList
+    public function getImages(int $id, Language|Locale|null ...$includeImageLanguage): ImageList
     {
         return Type::dto($this->connector->send(
-            new GetImagesRequest($id, $includeImageLanguage)
+            new GetImagesRequest($id, ...$includeImageLanguage)
         )->dto(), ImageList::class);
     }
 

@@ -46,6 +46,9 @@ use Astrotomic\Tmdb\Requests\Movies\GetUpcomingRequest;
 use Astrotomic\Tmdb\Requests\Movies\GetVideosRequest;
 use Astrotomic\Tmdb\Requests\Movies\GetWatchProvidersRequest;
 use Astrotomic\Tmdb\Support\Type;
+use Astrotomic\Tmdb\Values\Country;
+use Astrotomic\Tmdb\Values\Language;
+use Astrotomic\Tmdb\Values\Locale;
 use Saloon\Http\BaseResource;
 
 class Movies extends BaseResource
@@ -120,10 +123,10 @@ class Movies extends BaseResource
         )->dto(), CountryWatchProviderCollection::class);
     }
 
-    public function getImages(int $id, ?string $includeImageLanguage = null): ImageList
+    public function getImages(int $id, Language|Locale|null ...$includeImageLanguage): ImageList
     {
         return Type::dto($this->connector->send(
-            new GetImagesRequest($id, $includeImageLanguage)
+            new GetImagesRequest($id, ...$includeImageLanguage)
         )->dto(), ImageList::class);
     }
 
@@ -141,7 +144,7 @@ class Movies extends BaseResource
         )->dto(), AccountState::class);
     }
 
-    public function getAlternativeTitles(int $id, ?string $country = null): AlternativeTitle
+    public function getAlternativeTitles(int $id, ?Country $country = null): AlternativeTitle
     {
         return Type::dto($this->connector->send(
             new GetAlternativeTitlesRequest($id, $country)

@@ -35,6 +35,7 @@ use Astrotomic\Tmdb\Enums\MovieAppendToResponse;
 use Astrotomic\Tmdb\Enums\PersonAppendToResponse;
 use Astrotomic\Tmdb\Enums\TvSeriesAppendToResponse;
 use Astrotomic\Tmdb\TMDB;
+use Astrotomic\Tmdb\Values\Country;
 use Illuminate\Support\Collection;
 use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -124,8 +125,8 @@ final class ResourceCoverageTest extends TestCase
         yield 'companies.getSearch' => ['companies', 'getSearch', ['Example', 2], '/search/company', CompanyCollection::class, 'companies', ['query' => 'Example', 'page' => 2]];
         yield 'people.getSearch' => ['people', 'getSearch', ['Example', true, 2], '/search/person', PersonSummaryCollection::class, 'people', ['query' => 'Example', 'include_adult' => true, 'page' => 2]];
         yield 'tvSeries.getSearch' => ['tvSeries', 'getSearch', ['Example', true, 2020, 2021, 2], '/search/tv', TvSeriesSummaryCollection::class, 'tvList', ['query' => 'Example', 'include_adult' => true, 'first_air_date_year' => 2020, 'year' => 2021, 'page' => 2]];
-        yield 'watchProviders.getMovieProviders' => ['watchProviders', 'getMovieProviders', ['DE'], '/watch/providers/movie', WatchProviderCollection::class, 'providers', ['watch_region' => 'DE']];
-        yield 'watchProviders.getTvProviders' => ['watchProviders', 'getTvProviders', ['DE'], '/watch/providers/tv', WatchProviderCollection::class, 'providers', ['watch_region' => 'DE']];
+        yield 'watchProviders.getMovieProviders' => ['watchProviders', 'getMovieProviders', [Country::from('DE')], '/watch/providers/movie', WatchProviderCollection::class, 'providers', ['watch_region' => 'DE']];
+        yield 'watchProviders.getTvProviders' => ['watchProviders', 'getTvProviders', [Country::from('DE')], '/watch/providers/tv', WatchProviderCollection::class, 'providers', ['watch_region' => 'DE']];
         yield 'movies.getSimilar' => ['movies', 'getSimilar', [42, 2], '/movie/42/similar', MovieCollection::class, 'movies', ['page' => 2]];
         yield 'movies.getRecommendations' => ['movies', 'getRecommendations', [42, 2], '/movie/42/recommendations', MovieCollection::class, 'movies', ['page' => 2]];
         yield 'movies.getNowPlaying' => ['movies', 'getNowPlaying', [2], '/movie/now_playing', MovieCollection::class, 'movies', ['page' => 2]];

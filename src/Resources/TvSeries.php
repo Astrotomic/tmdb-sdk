@@ -52,6 +52,8 @@ use Astrotomic\Tmdb\Requests\TvSeries\GetTranslationsRequest;
 use Astrotomic\Tmdb\Requests\TvSeries\GetVideosRequest;
 use Astrotomic\Tmdb\Requests\TvSeries\GetWatchProvidersRequest;
 use Astrotomic\Tmdb\Support\Type;
+use Astrotomic\Tmdb\Values\Language;
+use Astrotomic\Tmdb\Values\Locale;
 use Saloon\Http\BaseResource;
 
 class TvSeries extends BaseResource
@@ -63,10 +65,10 @@ class TvSeries extends BaseResource
         )->dto(), TvSeriesData::class);
     }
 
-    public function getImages(int $id, ?string $includeImageLanguage = null): ImageList
+    public function getImages(int $id, Language|Locale|null ...$includeImageLanguage): ImageList
     {
         return Type::dto($this->connector->send(
-            new GetImagesRequest($id, $includeImageLanguage)
+            new GetImagesRequest($id, ...$includeImageLanguage)
         )->dto(), ImageList::class);
     }
 

@@ -5,13 +5,15 @@ declare(strict_types=1);
 namespace Astrotomic\Tmdb\Data;
 
 use Astrotomic\Tmdb\Support\Type;
+use Astrotomic\Tmdb\Values\Country as CountryValue;
+use Astrotomic\Tmdb\Values\Language as LanguageValue;
 use Carbon\CarbonImmutable;
 
 readonly class MediaSummary
 {
     /**
      * @param  array<array-key, int>  $genreIds
-     * @param  array<array-key, string>  $originCountry
+     * @param  array<array-key, CountryValue>  $originCountry
      */
     final public function __construct(
         public int $id,
@@ -20,7 +22,7 @@ readonly class MediaSummary
         public ?string $name,
         public ?string $originalTitle,
         public ?string $originalName,
-        public ?string $originalLanguage,
+        public ?LanguageValue $originalLanguage,
         public ?string $overview,
         public ?bool $adult,
         public ?string $backdropPath,
@@ -44,7 +46,7 @@ readonly class MediaSummary
             name: Type::string($data['name'] ?? null, nullable: true),
             originalTitle: Type::string($data['original_title'] ?? null, nullable: true),
             originalName: Type::string($data['original_name'] ?? null, nullable: true),
-            originalLanguage: Type::string($data['original_language'] ?? null, nullable: true),
+            originalLanguage: Type::language($data['original_language'] ?? null, nullable: true),
             overview: Type::string($data['overview'] ?? null, nullable: true),
             adult: Type::boolean($data['adult'] ?? null, nullable: true),
             backdropPath: Type::string($data['backdrop_path'] ?? null, nullable: true),
@@ -52,7 +54,7 @@ readonly class MediaSummary
             releaseDate: empty($data['release_date']) ? null : CarbonImmutable::parse(Type::string($data['release_date'])),
             firstAirDate: empty($data['first_air_date']) ? null : CarbonImmutable::parse(Type::string($data['first_air_date'])),
             genreIds: Type::integers($data['genre_ids'] ?? []),
-            originCountry: Type::strings($data['origin_country'] ?? []),
+            originCountry: Type::countries($data['origin_country'] ?? []),
             popularity: Type::number($data['popularity'] ?? null, nullable: true),
             voteAverage: Type::number($data['vote_average'] ?? null, nullable: true),
             voteCount: Type::integer($data['vote_count'] ?? null, nullable: true),
