@@ -25,7 +25,7 @@ readonly class Company
         return new static(
             id: Type::integer($data['id']),
             name: Type::string($data['name']),
-            originCountry: Type::string($data['origin_country'], nullable: true),
+            originCountry: Type::country($data['origin_country'] ?? null, nullable: true),
             logoPath: Type::string($data['logo_path'], nullable: true),
             description: Type::string($data['description'] ?? null, nullable: true),
             headquarters: Type::string($data['headquarters'] ?? null, nullable: true),
