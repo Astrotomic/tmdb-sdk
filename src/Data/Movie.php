@@ -8,6 +8,7 @@ use Astrotomic\Tmdb\Collections\CompanyCollection;
 use Astrotomic\Tmdb\Collections\CountryCollection;
 use Astrotomic\Tmdb\Collections\GenreCollection;
 use Astrotomic\Tmdb\Collections\LanguageCollection;
+use Astrotomic\Tmdb\Collections\VideoCollection;
 use Astrotomic\Tmdb\Enums\MovieStatus;
 use Astrotomic\Tmdb\Images\Backdrop;
 use Astrotomic\Tmdb\Images\Poster;
@@ -43,6 +44,10 @@ readonly class Movie
         public ?bool $video,
         public ?float $voteAverage,
         public ?int $voteCount,
+        public ?VideoCollection $videos = null,
+        public ?ExternalIds $externalIds = null,
+        public ?AlternativeTitle $alternativeTitles = null,
+        public ?CreditList $credits = null,
     ) {}
 
     public static function fromArray(array $data): self
@@ -73,6 +78,10 @@ readonly class Movie
             video: Type::boolean($data['video'] ?? null, nullable: true),
             voteAverage: Type::number($data['vote_average'] ?? null, nullable: true),
             voteCount: Type::integer($data['vote_count'] ?? null, nullable: true),
+            videos: isset($data['videos']) ? VideoCollection::fromArray(Type::rows(Type::arrayValue($data['videos'])['results'] ?? null)) : null,
+            externalIds: isset($data['external_ids']) ? ExternalIds::fromArray(Type::arrayValue($data['external_ids']) + ['id' => $data['id']]) : null,
+            alternativeTitles: isset($data['alternative_titles']) ? AlternativeTitle::fromArray(Type::arrayValue($data['alternative_titles']) + ['id' => $data['id']]) : null,
+            credits: isset($data['credits']) ? CreditList::fromArray(Type::arrayValue($data['credits']) + ['id' => $data['id']]) : null,
         );
     }
 

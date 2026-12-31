@@ -34,7 +34,6 @@ readonly class PersonCredit
         return new static(
             adult: Type::boolean($data['adult'] ?? null, nullable: true),
             id: Type::integer($data['id']),
-            job: empty($data['job']) ? null : Job::from(Type::enumValue($data['job'])),
             department: empty($data['department']) ? null : Department::from(Type::enumValue($data['department'])),
             knownForDepartment: empty($data['known_for_department']) ? null : Department::from(Type::enumValue($data['known_for_department'])),
             creditId: Type::string($data['credit_id']),
@@ -46,6 +45,7 @@ readonly class PersonCredit
             castId: Type::integer($data['cast_id'] ?? null, nullable: true),
             character: Type::string($data['character'] ?? null, nullable: true),
             order: Type::integer($data['order'] ?? null, nullable: true),
+            job: empty($data['job']) ? null : Job::from(Type::enumValue($data['job'])),
         );
     }
 

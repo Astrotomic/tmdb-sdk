@@ -34,3 +34,26 @@ $movie = $tmdb->movies()->getDetails(550);
 $movie->poster()->size(PosterSize::W500)->url();
 $movie->backdrop()->size(BackdropSize::Original)->url();
 ```
+
+### Appending movie details
+
+Fetch supported movie subresources in a single request using typed append options:
+
+```php
+use Astrotomic\Tmdb\Enums\MovieAppendToResponse;
+
+$movie = $tmdb->movies()->getDetails(
+    550,
+    MovieAppendToResponse::VIDEOS,
+    MovieAppendToResponse::CREDITS,
+    MovieAppendToResponse::EXTERNAL_IDS,
+    MovieAppendToResponse::ALTERNATIVE_TITLES,
+);
+
+$movie->videos;
+$movie->credits;
+$movie->externalIds;
+$movie->alternativeTitles;
+```
+
+Unrequested subresources are `null`; requested empty lists are empty collections or arrays.
