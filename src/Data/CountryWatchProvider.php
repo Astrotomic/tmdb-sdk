@@ -6,11 +6,12 @@ namespace Astrotomic\Tmdb\Data;
 
 use Astrotomic\Tmdb\Collections\WatchProviderCollection;
 use Astrotomic\Tmdb\Support\Type;
+use Astrotomic\Tmdb\Values\Country;
 
 readonly class CountryWatchProvider
 {
     final public function __construct(
-        public string $country,
+        public Country $country,
         public string $link,
         public WatchProviderCollection $rent,
         public WatchProviderCollection $buy,
@@ -22,7 +23,7 @@ readonly class CountryWatchProvider
     public static function fromArray(array $data, string $country): self
     {
         return new static(
-            country: $country,
+            country: Country::fromApi($country),
             link: Type::string($data['link']),
             rent: WatchProviderCollection::fromArray(Type::rows($data['rent'] ?? null)),
             buy: WatchProviderCollection::fromArray(Type::rows($data['buy'] ?? null)),

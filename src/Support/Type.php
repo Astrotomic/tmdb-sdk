@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Astrotomic\Tmdb\Support;
 
+use Astrotomic\Tmdb\Values\Country;
+use Astrotomic\Tmdb\Values\Language;
 use TypeError;
 
 /**
@@ -73,6 +75,46 @@ final class Type
         }
 
         return $value;
+    }
+
+    /**
+     * @return ($nullable is true ? Country|null : Country)
+     */
+    public static function country(mixed $value, bool $nullable = false): ?Country
+    {
+        if ($nullable && ($value === null || (is_string($value) && trim($value) === ''))) {
+            return null;
+        }
+
+        return Country::fromApi(self::string($value));
+    }
+
+    /**
+     * @return array<array-key, Country>
+     */
+    public static function countries(mixed $value): array
+    {
+        return array_map(static fn (string $code): Country => Country::fromApi($code), self::strings($value));
+    }
+
+    /**
+     * @return ($nullable is true ? Language|null : Language)
+     */
+    public static function language(mixed $value, bool $nullable = false): ?Language
+    {
+        if ($nullable && ($value === null || (is_string($value) && trim($value) === ''))) {
+            return null;
+        }
+
+        return Language::fromApi(self::string($value));
+    }
+
+    /**
+     * @return array<array-key, Language>
+     */
+    public static function languages(mixed $value): array
+    {
+        return array_map(static fn (string $code): Language => Language::fromApi($code), self::strings($value));
     }
 
     public static function enumValue(mixed $value): int|string

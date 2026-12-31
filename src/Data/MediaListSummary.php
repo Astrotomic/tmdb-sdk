@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Astrotomic\Tmdb\Data;
 
 use Astrotomic\Tmdb\Support\Type;
+use Astrotomic\Tmdb\Values\Language as LanguageValue;
 
 readonly class MediaListSummary
 {
@@ -14,7 +15,7 @@ readonly class MediaListSummary
         public ?string $description,
         public ?int $favoriteCount,
         public ?int $itemCount,
-        public ?string $iso639,
+        public ?LanguageValue $iso639,
         public ?string $listType,
         public ?string $posterPath,
     ) {}
@@ -27,7 +28,7 @@ readonly class MediaListSummary
             description: Type::string($data['description'] ?? null, nullable: true),
             favoriteCount: Type::integer($data['favorite_count'] ?? null, nullable: true),
             itemCount: Type::integer($data['item_count'] ?? null, nullable: true),
-            iso639: Type::string($data['iso_639_1'] ?? null, nullable: true),
+            iso639: Type::language($data['iso_639_1'] ?? null, nullable: true),
             listType: Type::string($data['list_type'] ?? null, nullable: true),
             posterPath: Type::string($data['poster_path'] ?? null, nullable: true),
         );

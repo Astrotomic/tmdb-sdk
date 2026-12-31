@@ -5,13 +5,14 @@ declare(strict_types=1);
 namespace Astrotomic\Tmdb\Data;
 
 use Astrotomic\Tmdb\Support\Type;
+use Astrotomic\Tmdb\Values\Country as CountryValue;
 
 readonly class Company
 {
     final public function __construct(
         public int $id,
         public string $name,
-        public ?string $originCountry,
+        public ?CountryValue $originCountry,
         public ?string $logoPath,
         public ?string $description,
         public ?string $headquarters,
