@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Astrotomic\Tmdb\Data;
 
-use Astrotomic\Tmdb\Support\Payload;
+use Astrotomic\Tmdb\Support\Type;
 
 readonly class Country
 {
@@ -16,8 +16,8 @@ readonly class Country
     public static function fromArray(array $data): self
     {
         return new static(
-            iso3166: Payload::string($data['iso_3166_1']),
-            name: Payload::string($data['name']),
+            iso3166: Type::string($data['iso_3166_1']),
+            name: Type::string($data['name']),
         );
     }
 }

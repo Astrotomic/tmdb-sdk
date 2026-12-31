@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Astrotomic\Tmdb\Data;
 
-use Astrotomic\Tmdb\Support\Payload;
+use Astrotomic\Tmdb\Support\Type;
 
 readonly class Language
 {
@@ -17,9 +17,9 @@ readonly class Language
     public static function fromArray(array $data): self
     {
         return new static(
-            iso639: Payload::string($data['iso_639_1']),
-            name: Payload::string($data['name']),
-            englishName: Payload::string($data['english_name']),
+            iso639: Type::string($data['iso_639_1']),
+            name: Type::string($data['name']),
+            englishName: Type::string($data['english_name']),
         );
     }
 }

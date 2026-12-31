@@ -8,7 +8,7 @@ use Astrotomic\Tmdb\Enums\CreditType;
 use Astrotomic\Tmdb\Enums\Department;
 use Astrotomic\Tmdb\Enums\Job;
 use Astrotomic\Tmdb\Enums\MediaType;
-use Astrotomic\Tmdb\Support\Payload;
+use Astrotomic\Tmdb\Support\Type;
 
 readonly class Credit
 {
@@ -25,13 +25,13 @@ readonly class Credit
     public static function fromArray(array $data): self
     {
         return new static(
-            creditType: CreditType::from(Payload::enumValue($data['credit_type'])),
-            department: Department::from(Payload::enumValue($data['department'])),
-            job: Job::from(Payload::enumValue($data['job'])),
-            media: Payload::arrayValue($data['media']),
-            mediaType: MediaType::from(Payload::enumValue($data['media_type'])),
-            id: Payload::string($data['id']),
-            person: Person::fromArray(Payload::arrayValue($data['person'])),
+            creditType: CreditType::from(Type::enumValue($data['credit_type'])),
+            department: Department::from(Type::enumValue($data['department'])),
+            job: Job::from(Type::enumValue($data['job'])),
+            media: Type::arrayValue($data['media']),
+            mediaType: MediaType::from(Type::enumValue($data['media_type'])),
+            id: Type::string($data['id']),
+            person: Person::fromArray(Type::arrayValue($data['person'])),
         );
     }
 }

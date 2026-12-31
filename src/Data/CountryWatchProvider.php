@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Astrotomic\Tmdb\Data;
 
 use Astrotomic\Tmdb\Collections\WatchProviderCollection;
-use Astrotomic\Tmdb\Support\Payload;
+use Astrotomic\Tmdb\Support\Type;
 
 readonly class CountryWatchProvider
 {
@@ -22,11 +22,11 @@ readonly class CountryWatchProvider
     {
         return new static(
             country: $country,
-            link: Payload::string($data['link']),
-            rent: WatchProviderCollection::fromArray(Payload::rows($data['rent'] ?? null)),
-            buy: WatchProviderCollection::fromArray(Payload::rows($data['buy'] ?? null)),
-            flatrate: WatchProviderCollection::fromArray(Payload::rows($data['flatrate'] ?? null)),
-            free: WatchProviderCollection::fromArray(Payload::rows($data['free'] ?? null)),
+            link: Type::string($data['link']),
+            rent: WatchProviderCollection::fromArray(Type::rows($data['rent'] ?? null)),
+            buy: WatchProviderCollection::fromArray(Type::rows($data['buy'] ?? null)),
+            flatrate: WatchProviderCollection::fromArray(Type::rows($data['flatrate'] ?? null)),
+            free: WatchProviderCollection::fromArray(Type::rows($data['free'] ?? null)),
         );
     }
 }

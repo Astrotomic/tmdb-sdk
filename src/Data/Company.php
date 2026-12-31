@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Astrotomic\Tmdb\Data;
 
-use Astrotomic\Tmdb\Support\Payload;
+use Astrotomic\Tmdb\Support\Type;
 
 readonly class Company
 {
@@ -22,14 +22,14 @@ readonly class Company
     public static function fromArray(array $data): self
     {
         return new static(
-            id: Payload::integer($data['id']),
-            name: Payload::string($data['name']),
-            originCountry: Payload::nullableString($data['origin_country']),
-            logoPath: Payload::nullableString($data['logo_path']),
-            description: Payload::nullableString($data['description'] ?? null),
-            headquarters: Payload::nullableString($data['headquarters'] ?? null),
-            homepage: Payload::nullableString($data['homepage'] ?? null),
-            parentCompany: empty($data['parent_company']) ? null : self::fromArray(Payload::arrayValue($data['parent_company'])),
+            id: Type::integer($data['id']),
+            name: Type::string($data['name']),
+            originCountry: Type::string($data['origin_country'], nullable: true),
+            logoPath: Type::string($data['logo_path'], nullable: true),
+            description: Type::string($data['description'] ?? null, nullable: true),
+            headquarters: Type::string($data['headquarters'] ?? null, nullable: true),
+            homepage: Type::string($data['homepage'] ?? null, nullable: true),
+            parentCompany: empty($data['parent_company']) ? null : self::fromArray(Type::arrayValue($data['parent_company'])),
         );
     }
 }

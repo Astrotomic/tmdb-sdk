@@ -9,10 +9,17 @@ use TypeError;
 /**
  * @internal
  */
-final class Payload
+final class Type
 {
-    public static function integer(mixed $value): int
+    /**
+     * @return ($nullable is true ? int|null : int)
+     */
+    public static function integer(mixed $value, bool $nullable = false): ?int
     {
+        if ($nullable && $value === null) {
+            return null;
+        }
+
         if (! is_int($value)) {
             throw new TypeError('Expected int, got '.get_debug_type($value));
         }
@@ -20,13 +27,15 @@ final class Payload
         return $value;
     }
 
-    public static function nullableInteger(mixed $value): ?int
+    /**
+     * @return ($nullable is true ? string|null : string)
+     */
+    public static function string(mixed $value, bool $nullable = false): ?string
     {
-        return $value === null ? null : self::integer($value);
-    }
+        if ($nullable && $value === null) {
+            return null;
+        }
 
-    public static function string(mixed $value): string
-    {
         if (! is_string($value)) {
             throw new TypeError('Expected string, got '.get_debug_type($value));
         }
@@ -34,13 +43,15 @@ final class Payload
         return $value;
     }
 
-    public static function nullableString(mixed $value): ?string
+    /**
+     * @return ($nullable is true ? bool|null : bool)
+     */
+    public static function boolean(mixed $value, bool $nullable = false): ?bool
     {
-        return $value === null ? null : self::string($value);
-    }
+        if ($nullable && $value === null) {
+            return null;
+        }
 
-    public static function boolean(mixed $value): bool
-    {
         if (! is_bool($value)) {
             throw new TypeError('Expected bool, got '.get_debug_type($value));
         }
@@ -48,23 +59,20 @@ final class Payload
         return $value;
     }
 
-    public static function nullableBoolean(mixed $value): ?bool
+    /**
+     * @return ($nullable is true ? float|null : float)
+     */
+    public static function number(mixed $value, bool $nullable = false): ?float
     {
-        return $value === null ? null : self::boolean($value);
-    }
+        if ($nullable && $value === null) {
+            return null;
+        }
 
-    public static function number(mixed $value): float
-    {
         if (! is_float($value) && ! is_int($value)) {
             throw new TypeError('Expected float, got '.get_debug_type($value));
         }
 
         return $value;
-    }
-
-    public static function nullableNumber(mixed $value): ?float
-    {
-        return $value === null ? null : self::number($value);
     }
 
     public static function enumValue(mixed $value): int|string

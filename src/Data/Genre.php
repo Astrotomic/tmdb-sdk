@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Astrotomic\Tmdb\Data;
 
-use Astrotomic\Tmdb\Support\Payload;
+use Astrotomic\Tmdb\Support\Type;
 
 readonly class Genre
 {
@@ -16,8 +16,8 @@ readonly class Genre
     public static function fromArray(array $data): self
     {
         return new static(
-            id: Payload::integer($data['id']),
-            name: Payload::string($data['name']),
+            id: Type::integer($data['id']),
+            name: Type::string($data['name']),
         );
     }
 }
