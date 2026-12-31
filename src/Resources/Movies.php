@@ -11,6 +11,7 @@ use Astrotomic\Tmdb\Collections\ReviewCollection;
 use Astrotomic\Tmdb\Collections\VideoCollection;
 use Astrotomic\Tmdb\Data\AccountState;
 use Astrotomic\Tmdb\Data\AlternativeTitle;
+use Astrotomic\Tmdb\Data\ApiStatus;
 use Astrotomic\Tmdb\Data\ChangeList;
 use Astrotomic\Tmdb\Data\CreditList;
 use Astrotomic\Tmdb\Data\ExternalIds;
@@ -20,6 +21,8 @@ use Astrotomic\Tmdb\Data\Movie;
 use Astrotomic\Tmdb\Data\ReleaseDateList;
 use Astrotomic\Tmdb\Data\TranslationList;
 use Astrotomic\Tmdb\Enums\MovieAppendToResponse;
+use Astrotomic\Tmdb\Requests\Movies\AddRatingRequest;
+use Astrotomic\Tmdb\Requests\Movies\DeleteRatingRequest;
 use Astrotomic\Tmdb\Requests\Movies\GetAccountStatesRequest;
 use Astrotomic\Tmdb\Requests\Movies\GetAlternativeTitlesRequest;
 use Astrotomic\Tmdb\Requests\Movies\GetChangesRequest;
@@ -197,5 +200,18 @@ class Movies extends BaseResource
         return Type::dto($this->connector->send(
             new GetReleaseDatesRequest($id)
         )->dto(), ReleaseDateList::class);
+    }
+    public function addRating(int $id, float $value, ?string $sessionId = null, ?string $guestSessionId = null): ApiStatus
+    {
+        return Type::dto($this->connector->send(
+            new AddRatingRequest($id, $value, $sessionId, $guestSessionId)
+        )->dto(), ApiStatus::class);
+    }
+
+    public function deleteRating(int $id, ?string $sessionId = null, ?string $guestSessionId = null): ApiStatus
+    {
+        return Type::dto($this->connector->send(
+            new DeleteRatingRequest($id, $sessionId, $guestSessionId)
+        )->dto(), ApiStatus::class);
     }
 }

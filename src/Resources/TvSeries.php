@@ -12,6 +12,7 @@ use Astrotomic\Tmdb\Collections\VideoCollection;
 use Astrotomic\Tmdb\Data\AccountState;
 use Astrotomic\Tmdb\Data\AggregateCreditList;
 use Astrotomic\Tmdb\Data\AlternativeTitle;
+use Astrotomic\Tmdb\Data\ApiStatus;
 use Astrotomic\Tmdb\Data\ChangeList;
 use Astrotomic\Tmdb\Data\ContentRatingList;
 use Astrotomic\Tmdb\Data\CreditList;
@@ -22,6 +23,8 @@ use Astrotomic\Tmdb\Data\KeywordList;
 use Astrotomic\Tmdb\Data\ScreenedEpisodeList;
 use Astrotomic\Tmdb\Data\TranslationList;
 use Astrotomic\Tmdb\Data\TvSeries as TvSeriesData;
+use Astrotomic\Tmdb\Requests\TvSeries\AddRatingRequest;
+use Astrotomic\Tmdb\Requests\TvSeries\DeleteRatingRequest;
 use Astrotomic\Tmdb\Requests\TvSeries\GetAccountStatesRequest;
 use Astrotomic\Tmdb\Requests\TvSeries\GetAggregateCreditsRequest;
 use Astrotomic\Tmdb\Requests\TvSeries\GetAiringTodayRequest;
@@ -223,5 +226,18 @@ class TvSeries extends BaseResource
         return Type::dto($this->connector->send(
             new GetSearchRequest($query, $includeAdult, $firstAirDateYear, $year, $page)
         )->dto(), TvSeriesSummaryCollection::class);
+    }
+    public function addRating(int $id, float $value, ?string $sessionId = null, ?string $guestSessionId = null): ApiStatus
+    {
+        return Type::dto($this->connector->send(
+            new AddRatingRequest($id, $value, $sessionId, $guestSessionId)
+        )->dto(), ApiStatus::class);
+    }
+
+    public function deleteRating(int $id, ?string $sessionId = null, ?string $guestSessionId = null): ApiStatus
+    {
+        return Type::dto($this->connector->send(
+            new DeleteRatingRequest($id, $sessionId, $guestSessionId)
+        )->dto(), ApiStatus::class);
     }
 }
