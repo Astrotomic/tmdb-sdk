@@ -22,7 +22,7 @@ class WatchProviderCollection extends IlluminateCollection
     public static function fromArray(?array $data): self
     {
         return new static(array_map(
-            fn (array $item) => WatchProvider::fromArray($item),
+            WatchProvider::fromArray(...),
             $data ?? []
         ));
     }
