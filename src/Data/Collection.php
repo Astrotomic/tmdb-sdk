@@ -7,6 +7,7 @@ namespace Astrotomic\Tmdb\Data;
 use Astrotomic\Tmdb\Collections\MovieCollection;
 use Astrotomic\Tmdb\Images\Backdrop;
 use Astrotomic\Tmdb\Images\Poster;
+use Astrotomic\Tmdb\Support\Payload;
 
 readonly class Collection
 {
@@ -22,12 +23,12 @@ readonly class Collection
     public static function fromArray(array $data): self
     {
         return new static(
-            id: $data['id'],
-            name: $data['name'],
-            overview: $data['overview'] ?? null,
-            posterPath: $data['poster_path'] ?? null,
-            backdropPath: $data['backdrop_path'] ?? null,
-            parts: MovieCollection::fromArray($data['parts'] ?? null),
+            id: Payload::integer($data['id']),
+            name: Payload::string($data['name']),
+            overview: Payload::nullableString($data['overview'] ?? null),
+            posterPath: Payload::nullableString($data['poster_path'] ?? null),
+            backdropPath: Payload::nullableString($data['backdrop_path'] ?? null),
+            parts: MovieCollection::fromArray(Payload::rows($data['parts'] ?? null)),
         );
     }
 

@@ -1,0 +1,148 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Astrotomic\Tmdb\Support;
+
+use TypeError;
+
+/**
+ * @internal
+ */
+final class Payload
+{
+    public static function integer(mixed $value): int
+    {
+        if (! is_int($value)) {
+            throw new TypeError('Expected int, got '.get_debug_type($value));
+        }
+
+        return $value;
+    }
+
+    public static function nullableInteger(mixed $value): ?int
+    {
+        return $value === null ? null : self::integer($value);
+    }
+
+    public static function string(mixed $value): string
+    {
+        if (! is_string($value)) {
+            throw new TypeError('Expected string, got '.get_debug_type($value));
+        }
+
+        return $value;
+    }
+
+    public static function nullableString(mixed $value): ?string
+    {
+        return $value === null ? null : self::string($value);
+    }
+
+    public static function boolean(mixed $value): bool
+    {
+        if (! is_bool($value)) {
+            throw new TypeError('Expected bool, got '.get_debug_type($value));
+        }
+
+        return $value;
+    }
+
+    public static function nullableBoolean(mixed $value): ?bool
+    {
+        return $value === null ? null : self::boolean($value);
+    }
+
+    public static function number(mixed $value): float
+    {
+        if (! is_float($value) && ! is_int($value)) {
+            throw new TypeError('Expected float, got '.get_debug_type($value));
+        }
+
+        return $value;
+    }
+
+    public static function nullableNumber(mixed $value): ?float
+    {
+        return $value === null ? null : self::number($value);
+    }
+
+    public static function enumValue(mixed $value): int|string
+    {
+        if (! is_int($value) && ! is_string($value)) {
+            throw new TypeError('Expected enum backing value, got '.get_debug_type($value));
+        }
+
+        return $value;
+    }
+
+    /**
+     * @return array<array-key, mixed>
+     */
+    public static function arrayValue(mixed $value): array
+    {
+        if (! is_array($value)) {
+            throw new TypeError('Expected array, got '.get_debug_type($value));
+        }
+
+        return $value;
+    }
+
+    /**
+     * @return array<int, array<array-key, mixed>>|null
+     */
+    public static function rows(mixed $value): ?array
+    {
+        if ($value === null) {
+            return null;
+        }
+
+        $rows = [];
+        foreach (self::arrayValue($value) as $key => $row) {
+            if (! is_int($key)) {
+                throw new TypeError('Expected integer array key');
+            }
+
+            $rows[$key] = self::arrayValue($row);
+        }
+
+        return $rows;
+    }
+
+    /**
+     * @return array<string, array<array-key, mixed>>|null
+     */
+    public static function countryRows(mixed $value): ?array
+    {
+        if ($value === null) {
+            return null;
+        }
+
+        $rows = [];
+        foreach (self::arrayValue($value) as $key => $row) {
+            if (! is_string($key)) {
+                throw new TypeError('Expected string country code');
+            }
+
+            $rows[$key] = self::arrayValue($row);
+        }
+
+        return $rows;
+    }
+
+    /**
+     * @return array<array-key, string>
+     */
+    public static function strings(mixed $value): array
+    {
+        return array_map(self::string(...), self::arrayValue($value));
+    }
+
+    /**
+     * @return array<array-key, int>
+     */
+    public static function integers(mixed $value): array
+    {
+        return array_map(self::integer(...), self::arrayValue($value));
+    }
+}
