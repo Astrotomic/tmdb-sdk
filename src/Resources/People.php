@@ -35,6 +35,7 @@ class People extends BaseResource
             new GetDetailsRequest($id)
         )->dto(), Person::class);
     }
+
     public function getImages(int $id): ImageList
     {
         return Type::dto($this->connector->send(
@@ -48,6 +49,7 @@ class People extends BaseResource
             new GetTranslationsRequest($id)
         )->dto(), TranslationList::class);
     }
+
     public function getChanges(int $id, ?string $startDate = null, ?string $endDate = null, ?int $page = null): ChangeList
     {
         return Type::dto($this->connector->send(

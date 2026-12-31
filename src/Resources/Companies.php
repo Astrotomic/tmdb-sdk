@@ -23,6 +23,7 @@ class Companies extends BaseResource
             new GetDetailsRequest($id)
         )->dto(), Company::class);
     }
+
     public function getImages(int $id): ImageList
     {
         return Type::dto($this->connector->send(
@@ -36,6 +37,7 @@ class Companies extends BaseResource
             new GetAlternativeNamesRequest($id)
         )->dto(), AlternativeNameList::class);
     }
+
     public function getSearch(string $query, ?int $page = null): CompanyCollection
     {
         return Type::dto($this->connector->send(

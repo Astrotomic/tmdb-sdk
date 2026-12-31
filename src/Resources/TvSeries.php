@@ -61,6 +61,7 @@ class TvSeries extends BaseResource
             new GetDetailsRequest($id)
         )->dto(), TvSeriesData::class);
     }
+
     public function getImages(int $id, ?string $includeImageLanguage = null): ImageList
     {
         return Type::dto($this->connector->send(
@@ -74,6 +75,7 @@ class TvSeries extends BaseResource
             new GetTranslationsRequest($id)
         )->dto(), TranslationList::class);
     }
+
     public function getAccountStates(int $id, ?string $sessionId = null, ?string $guestSessionId = null): AccountState
     {
         return Type::dto($this->connector->send(
@@ -227,6 +229,7 @@ class TvSeries extends BaseResource
             new GetSearchRequest($query, $includeAdult, $firstAirDateYear, $year, $page)
         )->dto(), TvSeriesSummaryCollection::class);
     }
+
     public function addRating(int $id, float $value, ?string $sessionId = null, ?string $guestSessionId = null): ApiStatus
     {
         return Type::dto($this->connector->send(

@@ -9,20 +9,28 @@ use Astrotomic\Tmdb\Support\Type;
 use Saloon\Enums\Method;
 use Saloon\Http\Request;
 use Saloon\Http\Response;
+use Saloon\PaginationPlugin\Contracts\Paginatable;
 use Saloon\Traits\Request\CreatesDtoFromResponse;
 
 /**
  * @link https://developer.themoviedb.org/reference/movie-popular-list
  */
-class GetPopularRequest extends Request
+class GetPopularRequest extends Request implements Paginatable
 {
     use CreatesDtoFromResponse;
 
     protected Method $method = Method::GET;
 
+    public function __construct(public readonly ?int $page = null) {}
+
     public function resolveEndpoint(): string
     {
         return '/movie/popular';
+    }
+
+    protected function defaultQuery(): array
+    {
+        return $this->page === null ? [] : ['page' => $this->page];
     }
 
     public function createDtoFromResponse(Response $response): MovieCollection

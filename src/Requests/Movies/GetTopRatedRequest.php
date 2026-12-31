@@ -9,20 +9,28 @@ use Astrotomic\Tmdb\Support\Type;
 use Saloon\Enums\Method;
 use Saloon\Http\Request;
 use Saloon\Http\Response;
+use Saloon\PaginationPlugin\Contracts\Paginatable;
 use Saloon\Traits\Request\CreatesDtoFromResponse;
 
 /**
  * @link https://developer.themoviedb.org/reference/movie-top-rated-list
  */
-class GetTopRatedRequest extends Request
+class GetTopRatedRequest extends Request implements Paginatable
 {
     use CreatesDtoFromResponse;
 
     protected Method $method = Method::GET;
 
+    public function __construct(public readonly ?int $page = null) {}
+
     public function resolveEndpoint(): string
     {
         return '/movie/top_rated';
+    }
+
+    protected function defaultQuery(): array
+    {
+        return $this->page === null ? [] : ['page' => $this->page];
     }
 
     public function createDtoFromResponse(Response $response): MovieCollection

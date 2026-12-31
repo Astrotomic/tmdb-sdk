@@ -24,12 +24,13 @@ class Collections extends BaseResource
         )->dto(), Collection::class);
     }
 
-    public function getSearch(string $query, bool $includeAdult = false): CollectionCollection
+    public function getSearch(string $query, bool $includeAdult = false, ?int $page = null): CollectionCollection
     {
         return Type::dto($this->connector->send(
-            new GetSearchRequest($query, $includeAdult)
+            new GetSearchRequest($query, $includeAdult, $page)
         )->dto(), CollectionCollection::class);
     }
+
     public function getImages(int $id, ?string $includeImageLanguage = null): ImageList
     {
         return Type::dto($this->connector->send(

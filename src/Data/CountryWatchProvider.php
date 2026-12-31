@@ -16,6 +16,7 @@ readonly class CountryWatchProvider
         public WatchProviderCollection $buy,
         public WatchProviderCollection $flatrate,
         public WatchProviderCollection $free,
+        public WatchProviderCollection $ads = new WatchProviderCollection,
     ) {}
 
     public static function fromArray(array $data, string $country): self
@@ -27,6 +28,7 @@ readonly class CountryWatchProvider
             buy: WatchProviderCollection::fromArray(Type::rows($data['buy'] ?? null)),
             flatrate: WatchProviderCollection::fromArray(Type::rows($data['flatrate'] ?? null)),
             free: WatchProviderCollection::fromArray(Type::rows($data['free'] ?? null)),
+            ads: WatchProviderCollection::fromArray(Type::rows($data['ads'] ?? null)),
         );
     }
 }

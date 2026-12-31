@@ -57,52 +57,52 @@ class Movies extends BaseResource
         )->dto(), Movie::class);
     }
 
-    public function getSimilar(int $id): MovieCollection
+    public function getSimilar(int $id, ?int $page = null): MovieCollection
     {
         return Type::dto($this->connector->send(
-            new GetSimilarRequest($id)
+            new GetSimilarRequest($id, $page)
         )->dto(), MovieCollection::class);
     }
 
-    public function getRecommendations(int $id): MovieCollection
+    public function getRecommendations(int $id, ?int $page = null): MovieCollection
     {
         return Type::dto($this->connector->send(
-            new GetRecommendationsRequest($id)
+            new GetRecommendationsRequest($id, $page)
         )->dto(), MovieCollection::class);
     }
 
-    public function getNowPlaying(): MovieCollection
+    public function getNowPlaying(?int $page = null): MovieCollection
     {
         return Type::dto($this->connector->send(
-            new GetNowPlayingRequest
+            new GetNowPlayingRequest($page)
         )->dto(), MovieCollection::class);
     }
 
-    public function getPopular(): MovieCollection
+    public function getPopular(?int $page = null): MovieCollection
     {
         return Type::dto($this->connector->send(
-            new GetPopularRequest
+            new GetPopularRequest($page)
         )->dto(), MovieCollection::class);
     }
 
-    public function getTopRated(): MovieCollection
+    public function getTopRated(?int $page = null): MovieCollection
     {
         return Type::dto($this->connector->send(
-            new GetTopRatedRequest
+            new GetTopRatedRequest($page)
         )->dto(), MovieCollection::class);
     }
 
-    public function getUpcoming(): MovieCollection
+    public function getUpcoming(?int $page = null): MovieCollection
     {
         return Type::dto($this->connector->send(
-            new GetUpcomingRequest
+            new GetUpcomingRequest($page)
         )->dto(), MovieCollection::class);
     }
 
-    public function getSearch(string $query, ?int $year = null): MovieCollection
+    public function getSearch(string $query, ?int $year = null, ?bool $includeAdult = null, ?int $primaryReleaseYear = null, ?int $page = null): MovieCollection
     {
         return Type::dto($this->connector->send(
-            new GetSearchRequest($query, $year)
+            new GetSearchRequest($query, $year, $includeAdult, $primaryReleaseYear, $page)
         )->dto(), MovieCollection::class);
     }
 
@@ -119,6 +119,7 @@ class Movies extends BaseResource
             new GetWatchProvidersRequest($id)
         )->dto(), CountryWatchProviderCollection::class);
     }
+
     public function getImages(int $id, ?string $includeImageLanguage = null): ImageList
     {
         return Type::dto($this->connector->send(
@@ -132,6 +133,7 @@ class Movies extends BaseResource
             new GetTranslationsRequest($id)
         )->dto(), TranslationList::class);
     }
+
     public function getAccountStates(int $id, ?string $sessionId = null, ?string $guestSessionId = null): AccountState
     {
         return Type::dto($this->connector->send(
@@ -201,6 +203,7 @@ class Movies extends BaseResource
             new GetReleaseDatesRequest($id)
         )->dto(), ReleaseDateList::class);
     }
+
     public function addRating(int $id, float $value, ?string $sessionId = null, ?string $guestSessionId = null): ApiStatus
     {
         return Type::dto($this->connector->send(

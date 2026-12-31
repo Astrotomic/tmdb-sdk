@@ -24,6 +24,7 @@ class GetSearchRequest extends Request implements Paginatable
     public function __construct(
         public readonly string $search,
         public readonly bool $includeAdult = false,
+        public readonly ?int $page = null,
     ) {}
 
     public function resolveEndpoint(): string
@@ -36,7 +37,7 @@ class GetSearchRequest extends Request implements Paginatable
         return [
             'query' => $this->search,
             'include_adult' => $this->includeAdult,
-        ];
+        ] + ($this->page === null ? [] : ['page' => $this->page]);
     }
 
     public function createDtoFromResponse(Response $response): CollectionCollection
