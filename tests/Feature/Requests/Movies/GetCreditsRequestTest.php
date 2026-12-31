@@ -13,7 +13,7 @@ final class GetCreditsRequestTest extends TestCase
     #[Group('movies')]
     #[Group('getCredits')]
     #[DataProviderExternal(Movies::class, 'movie_ids')]
-    public function testResponse(int $id): void
+    public function test_response(int $id): void
     {
         $data = $this->tmdb->movies()->getCredits($id);
 

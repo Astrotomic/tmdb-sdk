@@ -16,7 +16,7 @@ final class GetSearchRequestTest extends TestCase
     #[Group('movies')]
     #[Group('search')]
     #[DataProviderExternal(Movies::class, 'movie_titles')]
-    public function testResponse(string $query): void
+    public function test_response(string $query): void
     {
         $data = $this->tmdb->movies()->getSearch($query);
 
@@ -26,7 +26,7 @@ final class GetSearchRequestTest extends TestCase
 
     #[Group('movies')]
     #[Group('search')]
-    public function testPagination(): void
+    public function test_pagination(): void
     {
         $items = $this->tmdb->paginate(new GetSearchRequest('after', 2020))->collect();
 

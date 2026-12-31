@@ -11,7 +11,7 @@ final class GetTvListRequestTest extends TestCase
 {
     #[Group('genres')]
     #[Group('getTvList')]
-    public function testResponse(): void
+    public function test_response(): void
     {
         $data = $this->tmdb->genres()->getTvList();
 

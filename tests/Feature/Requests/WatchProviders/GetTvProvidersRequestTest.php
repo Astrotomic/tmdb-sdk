@@ -11,7 +11,7 @@ final class GetTvProvidersRequestTest extends TestCase
 {
     #[Group('watchProviders')]
     #[Group('getTvProviders')]
-    public function testResponse(): void
+    public function test_response(): void
     {
         $data = $this->tmdb->watchProviders()->getTvProviders();
 

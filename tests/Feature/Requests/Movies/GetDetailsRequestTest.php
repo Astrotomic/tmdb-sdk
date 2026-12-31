@@ -13,7 +13,7 @@ final class GetDetailsRequestTest extends TestCase
     #[Group('movies')]
     #[Group('getDetails')]
     #[DataProviderExternal(Movies::class, 'movie_ids')]
-    public function testResponse(int $id): void
+    public function test_response(int $id): void
     {
         $data = $this->tmdb->movies()->getDetails($id);
 

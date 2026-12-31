@@ -11,7 +11,7 @@ final class GetMovieProvidersRequestTest extends TestCase
 {
     #[Group('watchProviders')]
     #[Group('getMovieProviders')]
-    public function testResponse(): void
+    public function test_response(): void
     {
         $data = $this->tmdb->watchProviders()->getMovieProviders();
 

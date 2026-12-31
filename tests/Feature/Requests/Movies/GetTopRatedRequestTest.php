@@ -11,7 +11,7 @@ final class GetTopRatedRequestTest extends TestCase
 {
     #[Group('movies')]
     #[Group('getTopRated')]
-    public function testResponse(): void
+    public function test_response(): void
     {
         $data = $this->tmdb->movies()->getTopRated();
 

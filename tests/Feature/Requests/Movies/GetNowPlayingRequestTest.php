@@ -11,7 +11,7 @@ final class GetNowPlayingRequestTest extends TestCase
 {
     #[Group('movies')]
     #[Group('getNowPlaying')]
-    public function testResponse(): void
+    public function test_response(): void
     {
         $data = $this->tmdb->movies()->getNowPlaying();
 

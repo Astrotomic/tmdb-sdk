@@ -11,7 +11,7 @@ final class GetUpcomingRequestTest extends TestCase
 {
     #[Group('movies')]
     #[Group('getUpcoming')]
-    public function testResponse(): void
+    public function test_response(): void
     {
         $data = $this->tmdb->movies()->getUpcoming();
 

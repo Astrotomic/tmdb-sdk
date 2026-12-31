@@ -11,7 +11,7 @@ final class GetPopularRequestTest extends TestCase
 {
     #[Group('movies')]
     #[Group('getPopular')]
-    public function testResponse(): void
+    public function test_response(): void
     {
         $data = $this->tmdb->movies()->getPopular();
 

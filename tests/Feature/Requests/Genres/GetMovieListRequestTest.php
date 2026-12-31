@@ -11,7 +11,7 @@ final class GetMovieListRequestTest extends TestCase
 {
     #[Group('genres')]
     #[Group('getMovieList')]
-    public function testResponse(): void
+    public function test_response(): void
     {
         $data = $this->tmdb->genres()->getMovieList();
 

@@ -11,7 +11,7 @@ final class GetAvailableRegionsRequestTest extends TestCase
 {
     #[Group('watchProviders')]
     #[Group('getAvailableRegions')]
-    public function testResponse(): void
+    public function test_response(): void
     {
         $data = $this->tmdb->watchProviders()->getAvailableRegions();
 

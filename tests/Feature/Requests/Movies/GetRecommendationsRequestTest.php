@@ -14,7 +14,7 @@ final class GetRecommendationsRequestTest extends TestCase
     #[Group('movies')]
     #[Group('getRecommendations')]
     #[DataProviderExternal(Movies::class, 'movie_ids')]
-    public function testResponse(int $id): void
+    public function test_response(int $id): void
     {
         $data = $this->tmdb->movies()->getRecommendations($id);
 

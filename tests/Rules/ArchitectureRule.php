@@ -2,11 +2,22 @@
 
 namespace Tests\Rules;
 
+use Illuminate\Contracts\Support\Arrayable;
+use Illuminate\Contracts\Support\Htmlable;
+use Illuminate\Contracts\Support\Jsonable;
+use Illuminate\Support\Collection;
+use JsonSerializable;
 use PhpParser\Node;
+use PhpParser\Node\Stmt\Class_;
 use PhpParser\Node\Stmt\ClassLike;
 use PHPStan\Analyser\Scope;
 use PHPStan\Rules\Rule;
 use PHPStan\Rules\RuleErrorBuilder;
+use Saloon\Http\BaseResource;
+use Saloon\Http\Request;
+use Saloon\PaginationPlugin\Paginator;
+use Saloon\Traits\Request\CreatesDtoFromResponse;
+use Stringable;
 
 /**
  * @implements Rule<ClassLike>
@@ -33,10 +44,10 @@ final class ArchitectureRule implements Rule
 
         $area = explode('\\', substr($name, strlen($prefix)))[0];
         $parents = [
-            'Collections' => \Illuminate\Support\Collection::class,
-            'Paginators' => \Saloon\PaginationPlugin\Paginator::class,
-            'Requests' => \Saloon\Http\Request::class,
-            'Resources' => \Saloon\Http\BaseResource::class,
+            'Collections' => Collection::class,
+            'Paginators' => Paginator::class,
+            'Requests' => Request::class,
+            'Resources' => BaseResource::class,
         ];
         $errors = [];
         $check = static function (bool $valid, string $requirement) use (&$errors, $name): void {
@@ -55,7 +66,7 @@ final class ArchitectureRule implements Rule
             return [];
         }
 
-        $check($node instanceof Node\Stmt\Class_, 'be a class');
+        $check($node instanceof Class_, 'be a class');
         if (isset($parents[$area])) {
             $check($class->isSubclassOf($parents[$area]), 'extend '.$parents[$area]);
         }
@@ -63,16 +74,16 @@ final class ArchitectureRule implements Rule
             $check($class->hasMethod('fromArray'), 'have a fromArray method');
         }
         if ($area === 'Data') {
-            $check($node instanceof Node\Stmt\Class_ && $node->isReadonly(), 'be readonly');
+            $check($node instanceof Class_ && $node->isReadonly(), 'be readonly');
             $check($class->getParentClass() === null, 'not extend another class');
         }
         if ($area === 'Images') {
-            foreach ([\Illuminate\Contracts\Support\Arrayable::class, \Illuminate\Contracts\Support\Jsonable::class, \JsonSerializable::class, \Stringable::class, \Illuminate\Contracts\Support\Htmlable::class] as $interface) {
+            foreach ([Arrayable::class, Jsonable::class, JsonSerializable::class, Stringable::class, Htmlable::class] as $interface) {
                 $check($class->implementsInterface($interface), 'implement '.$interface);
             }
         }
         if ($area === 'Requests') {
-            $check(isset($class->getTraits()[\Saloon\Traits\Request\CreatesDtoFromResponse::class]), 'use CreatesDtoFromResponse');
+            $check(isset($class->getTraits()[CreatesDtoFromResponse::class]), 'use CreatesDtoFromResponse');
         }
 
         return $errors;
