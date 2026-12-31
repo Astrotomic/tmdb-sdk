@@ -25,7 +25,7 @@ class GetMovieProvidersRequest extends Request
 
     public function defaultQuery(): array
     {
-        return $this->watchRegion === null ? [] : ['watch_region' => $this->watchRegion?->alpha2];
+        return $this->watchRegion === null ? [] : ['watch_region' => $this->watchRegion->alpha2];
     }
 
     public function resolveEndpoint(): string

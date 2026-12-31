@@ -65,9 +65,32 @@ The collection, company, credit, genre, movie, person, TV series and watch provi
 ```php
 $tmdb->movies()->getReviews(550, page: 2);
 $tmdb->companies()->getSearch('Pixar');
-$tmdb->watchProviders()->getMovieProviders('DE');
+$tmdb->watchProviders()->getMovieProviders(\Astrotomic\Tmdb\Values\Country::from('DE'));
 $tmdb->tvSeries()->getDetails(1399, \Astrotomic\Tmdb\Enums\TvSeriesAppendToResponse::AGGREGATE_CREDITS);
 $tmdb->people()->getDetails(287, \Astrotomic\Tmdb\Enums\PersonAppendToResponse::COMBINED_CREDITS);
 ```
 
 Rating and account-state endpoints require the applicable TMDB user or guest session. Session creation is a separate authentication concern.
+
+### ISO country, language and locale values
+
+```php
+use Astrotomic\Tmdb\Values\Country;
+use Astrotomic\Tmdb\Values\Language;
+use Astrotomic\Tmdb\Values\Locale;
+
+$country = Country::from('DEU');
+$language = Language::from('German');
+$locale = new Locale($language, $country);
+
+$tmdb = new TMDB($token, language: $locale, region: $country);
+
+$tmdb->movies()->getImages(550, Language::from('en'), $locale, null);
+$tmdb->watchProviders()->getMovieProviders($country);
+
+$movie = $tmdb->movies()->getDetails(550);
+$movie->originalLanguage?->alpha2;
+$movie->originalLanguage?->name;
+```
+
+Country and language values use the ISO datasets provided by `league/iso3166` and `astrotomic/iso639`. Both dependencies require their respective PHP extensions (`mbstring` and `intl`). The values serialize to canonical codes. `from()` validates against the dataset; `tryFrom()` returns null for an invalid input. `fromApi()` preserves nonstandard two-letter codes returned by TMDB, with null metadata if not recognized by the ISO dataset. Empty optional response codes hydrate as null. Image filters are variadic and an explicit null requests images without a language. Country-keyed maps remain string-keyed because PHP arrays cannot use objects as keys.
