@@ -6,11 +6,12 @@ namespace Astrotomic\Tmdb\Data;
 
 use Astrotomic\Tmdb\Images\Logo;
 use Astrotomic\Tmdb\Support\Type;
+use Astrotomic\Tmdb\Values\Country;
 
 readonly class WatchProvider
 {
     /**
-     * @param  array<array-key, int>  $displayPriorities
+     * @param  array<string, int>  $displayPriorities
      */
     final public function __construct(
         public int $providerId,
@@ -27,8 +28,13 @@ readonly class WatchProvider
             providerName: Type::string($data['provider_name']),
             displayPriority: Type::integer($data['display_priority']),
             logoPath: Type::string($data['logo_path']),
-            displayPriorities: Type::integers($data['display_priorities'] ?? []),
+            displayPriorities: Type::countryPriorities($data['display_priorities'] ?? []),
         );
+    }
+
+    public function priorityFor(Country $country): ?int
+    {
+        return $this->displayPriorities[$country->alpha2] ?? null;
     }
 
     public function logo(): Logo

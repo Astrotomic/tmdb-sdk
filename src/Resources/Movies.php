@@ -46,6 +46,7 @@ use Astrotomic\Tmdb\Requests\Movies\GetUpcomingRequest;
 use Astrotomic\Tmdb\Requests\Movies\GetVideosRequest;
 use Astrotomic\Tmdb\Requests\Movies\GetWatchProvidersRequest;
 use Astrotomic\Tmdb\Support\Type;
+use Astrotomic\Tmdb\Values\Country;
 use Saloon\Http\BaseResource;
 
 class Movies extends BaseResource
@@ -141,7 +142,7 @@ class Movies extends BaseResource
         )->dto(), AccountState::class);
     }
 
-    public function getAlternativeTitles(int $id, ?string $country = null): AlternativeTitle
+    public function getAlternativeTitles(int $id, ?Country $country = null): AlternativeTitle
     {
         return Type::dto($this->connector->send(
             new GetAlternativeTitlesRequest($id, $country)

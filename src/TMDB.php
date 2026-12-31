@@ -13,6 +13,8 @@ use Astrotomic\Tmdb\Resources\Movies;
 use Astrotomic\Tmdb\Resources\People;
 use Astrotomic\Tmdb\Resources\TvSeries;
 use Astrotomic\Tmdb\Resources\WatchProviders;
+use Astrotomic\Tmdb\Values\Country;
+use Astrotomic\Tmdb\Values\Locale;
 use Saloon\Contracts\Authenticator;
 use Saloon\Http\Auth\TokenAuthenticator;
 use Saloon\Http\Connector;
@@ -28,8 +30,8 @@ class TMDB extends Connector implements HasPagination
 
     public function __construct(
         protected string $token,
-        protected ?string $language = null,
-        protected ?string $region = null,
+        protected ?Locale $language = null,
+        protected ?Country $region = null,
     ) {}
 
     public function resolveBaseUrl(): string
@@ -45,8 +47,8 @@ class TMDB extends Connector implements HasPagination
     public function defaultQuery(): array
     {
         return array_filter([
-            'language' => $this->language,
-            'region' => $this->region,
+            'language' => $this->language?->code(),
+            'region' => $this->region?->alpha2,
         ]);
     }
 

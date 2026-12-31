@@ -117,6 +117,20 @@ final class Type
         return array_map(static fn (string $code): Language => Language::fromApi($code), self::strings($value));
     }
 
+    /**
+     * @return array<string, int>
+     */
+    public static function countryPriorities(mixed $value): array
+    {
+        $priorities = [];
+        foreach (self::arrayValue($value) as $key => $priority) {
+            $country = self::country($key);
+            $priorities[$country->alpha2] = self::integer($priority);
+        }
+
+        return $priorities;
+    }
+
     public static function enumValue(mixed $value): int|string
     {
         if (! is_int($value) && ! is_string($value)) {
