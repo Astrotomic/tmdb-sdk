@@ -23,7 +23,10 @@ class GetSearchRequest extends Request implements Paginatable
 
     public function __construct(
         public string $search,
-        public ?int $year = null
+        public ?int $year = null,
+        public ?bool $includeAdult = null,
+        public ?int $primaryReleaseYear = null,
+        public ?int $page = null,
     ) {}
 
     public function resolveEndpoint(): string
@@ -36,7 +39,10 @@ class GetSearchRequest extends Request implements Paginatable
         return array_filter([
             'query' => $this->search,
             'year' => $this->year,
-        ]);
+            'include_adult' => $this->includeAdult,
+            'primary_release_year' => $this->primaryReleaseYear,
+            'page' => $this->page,
+        ], static fn (mixed $value): bool => $value !== null);
     }
 
     public function createDtoFromResponse(Response $response): MovieCollection

@@ -15,6 +15,12 @@ readonly class ExternalIds
         public ?string $facebookId,
         public ?string $instagramId,
         public ?string $twitterId,
+        public ?int $tvdbId = null,
+        public ?string $freebaseId = null,
+        public ?string $freebaseMid = null,
+        public ?int $tvrageId = null,
+        public ?string $tiktokId = null,
+        public ?string $youtubeId = null,
     ) {}
 
     public static function fromArray(array $data): self
@@ -26,6 +32,12 @@ readonly class ExternalIds
             facebookId: Type::string($data['facebook_id'] ?? null, nullable: true),
             instagramId: Type::string($data['instagram_id'] ?? null, nullable: true),
             twitterId: Type::string($data['twitter_id'] ?? null, nullable: true),
+            tvdbId: Type::integer($data['tvdb_id'] ?? null, nullable: true),
+            freebaseId: Type::string($data['freebase_id'] ?? null, nullable: true),
+            freebaseMid: Type::string($data['freebase_mid'] ?? null, nullable: true),
+            tvrageId: Type::integer($data['tvrage_id'] ?? null, nullable: true),
+            tiktokId: Type::string($data['tiktok_id'] ?? null, nullable: true),
+            youtubeId: Type::string($data['youtube_id'] ?? null, nullable: true),
         );
     }
 }

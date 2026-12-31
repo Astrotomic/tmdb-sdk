@@ -9,22 +9,28 @@ use Astrotomic\Tmdb\Support\Type;
 use Saloon\Enums\Method;
 use Saloon\Http\Request;
 use Saloon\Http\Response;
+use Saloon\PaginationPlugin\Contracts\Paginatable;
 use Saloon\Traits\Request\CreatesDtoFromResponse;
 
 /**
  * @link https://developer.themoviedb.org/reference/movie-similar
  */
-class GetSimilarRequest extends Request
+class GetSimilarRequest extends Request implements Paginatable
 {
     use CreatesDtoFromResponse;
 
     protected Method $method = Method::GET;
 
-    public function __construct(public readonly int $id) {}
+    public function __construct(public readonly int $id, public readonly ?int $page = null) {}
 
     public function resolveEndpoint(): string
     {
         return "/movie/{$this->id}/similar";
+    }
+
+    protected function defaultQuery(): array
+    {
+        return $this->page === null ? [] : ['page' => $this->page];
     }
 
     public function createDtoFromResponse(Response $response): MovieCollection

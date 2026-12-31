@@ -57,3 +57,17 @@ $movie->alternativeTitles;
 ```
 
 Unrequested subresources are `null`; requested empty lists are empty collections or arrays.
+
+### Existing resource coverage
+
+The collection, company, credit, genre, movie, person, TV series and watch provider resources expose their v3 endpoint families. Paged result requests can be sent with an explicit page or passed to the connector paginator.
+
+```php
+$tmdb->movies()->getReviews(550, page: 2);
+$tmdb->companies()->getSearch('Pixar');
+$tmdb->watchProviders()->getMovieProviders('DE');
+$tmdb->tvSeries()->getDetails(1399, \Astrotomic\Tmdb\Enums\TvSeriesAppendToResponse::AGGREGATE_CREDITS);
+$tmdb->people()->getDetails(287, \Astrotomic\Tmdb\Enums\PersonAppendToResponse::COMBINED_CREDITS);
+```
+
+Rating and account-state endpoints require the applicable TMDB user or guest session. Session creation is a separate authentication concern.

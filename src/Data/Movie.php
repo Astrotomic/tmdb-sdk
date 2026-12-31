@@ -6,8 +6,12 @@ namespace Astrotomic\Tmdb\Data;
 
 use Astrotomic\Tmdb\Collections\CompanyCollection;
 use Astrotomic\Tmdb\Collections\CountryCollection;
+use Astrotomic\Tmdb\Collections\CountryWatchProviderCollection;
 use Astrotomic\Tmdb\Collections\GenreCollection;
 use Astrotomic\Tmdb\Collections\LanguageCollection;
+use Astrotomic\Tmdb\Collections\MediaListCollection;
+use Astrotomic\Tmdb\Collections\MovieCollection;
+use Astrotomic\Tmdb\Collections\ReviewCollection;
 use Astrotomic\Tmdb\Collections\VideoCollection;
 use Astrotomic\Tmdb\Enums\MovieStatus;
 use Astrotomic\Tmdb\Images\Backdrop;
@@ -18,6 +22,9 @@ use Carbon\CarbonInterval;
 
 readonly class Movie
 {
+    /**
+     * @param  array<array-key, int>  $genreIds
+     */
     final public function __construct(
         public bool $adult,
         public ?string $backdropPath,
@@ -48,6 +55,18 @@ readonly class Movie
         public ?ExternalIds $externalIds = null,
         public ?AlternativeTitle $alternativeTitles = null,
         public ?CreditList $credits = null,
+        public ?AccountState $accountStates = null,
+        public ?ChangeList $changes = null,
+        public ?ImageList $images = null,
+        public ?KeywordList $keywords = null,
+        public ?MediaListCollection $lists = null,
+        public ?ReviewCollection $reviews = null,
+        public ?TranslationList $translations = null,
+        public ?CountryWatchProviderCollection $watchProviders = null,
+        public ?ReleaseDateList $releaseDates = null,
+        public ?MovieCollection $similar = null,
+        public ?MovieCollection $recommendations = null,
+        public array $genreIds = [],
     ) {}
 
     public static function fromArray(array $data): self
@@ -82,6 +101,18 @@ readonly class Movie
             externalIds: isset($data['external_ids']) ? ExternalIds::fromArray(Type::arrayValue($data['external_ids']) + ['id' => $data['id']]) : null,
             alternativeTitles: isset($data['alternative_titles']) ? AlternativeTitle::fromArray(Type::arrayValue($data['alternative_titles']) + ['id' => $data['id']]) : null,
             credits: isset($data['credits']) ? CreditList::fromArray(Type::arrayValue($data['credits']) + ['id' => $data['id']]) : null,
+            accountStates: isset($data['account_states']) ? AccountState::fromArray(Type::arrayValue($data['account_states']) + ['id' => $data['id']]) : null,
+            changes: isset($data['changes']) ? ChangeList::fromArray(Type::arrayValue($data['changes'])) : null,
+            images: isset($data['images']) ? ImageList::fromArray(Type::arrayValue($data['images']) + ['id' => $data['id']]) : null,
+            keywords: isset($data['keywords']) ? KeywordList::fromArray(Type::arrayValue($data['keywords']) + ['id' => $data['id']]) : null,
+            lists: isset($data['lists']) ? MediaListCollection::fromArray(Type::rows(Type::arrayValue($data['lists'])['results'] ?? null)) : null,
+            reviews: isset($data['reviews']) ? ReviewCollection::fromArray(Type::rows(Type::arrayValue($data['reviews'])['results'] ?? null)) : null,
+            translations: isset($data['translations']) ? TranslationList::fromArray(Type::arrayValue($data['translations']) + ['id' => $data['id']]) : null,
+            watchProviders: isset($data['watch/providers']) ? CountryWatchProviderCollection::fromArray(Type::countryRows(Type::arrayValue($data['watch/providers'])['results'] ?? null)) : null,
+            releaseDates: isset($data['release_dates']) ? ReleaseDateList::fromArray(Type::arrayValue($data['release_dates']) + ['id' => $data['id']]) : null,
+            similar: isset($data['similar']) ? MovieCollection::fromArray(Type::rows(Type::arrayValue($data['similar'])['results'] ?? null)) : null,
+            recommendations: isset($data['recommendations']) ? MovieCollection::fromArray(Type::rows(Type::arrayValue($data['recommendations'])['results'] ?? null)) : null,
+            genreIds: Type::integers($data['genre_ids'] ?? []),
         );
     }
 
