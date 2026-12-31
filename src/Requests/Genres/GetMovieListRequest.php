@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Astrotomic\Tmdb\Requests\Genres;
 
 use Astrotomic\Tmdb\Collections\GenreCollection;
+use Astrotomic\Tmdb\Support\Payload;
 use Saloon\Enums\Method;
 use Saloon\Http\Request;
 use Saloon\Http\Response;
@@ -26,6 +27,6 @@ class GetMovieListRequest extends Request
 
     public function createDtoFromResponse(Response $response): GenreCollection
     {
-        return GenreCollection::fromArray($response->json('genres'));
+        return GenreCollection::fromArray(Payload::rows($response->json('genres')));
     }
 }

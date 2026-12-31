@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Astrotomic\Tmdb\Requests\Movies;
 
 use Astrotomic\Tmdb\Collections\CountryWatchProviderCollection;
+use Astrotomic\Tmdb\Support\Payload;
 use Saloon\Enums\Method;
 use Saloon\Http\Request;
 use Saloon\Http\Response;
@@ -28,6 +29,6 @@ class GetWatchProvidersRequest extends Request
 
     public function createDtoFromResponse(Response $response): CountryWatchProviderCollection
     {
-        return CountryWatchProviderCollection::fromArray($response->json('results'));
+        return CountryWatchProviderCollection::fromArray(Payload::countryRows($response->json('results')));
     }
 }

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Astrotomic\Tmdb\Requests\Collections;
 
 use Astrotomic\Tmdb\Collections\CollectionCollection;
+use Astrotomic\Tmdb\Support\Payload;
 use Saloon\Enums\Method;
 use Saloon\Http\Request;
 use Saloon\Http\Response;
@@ -40,6 +41,6 @@ class GetSearchRequest extends Request implements Paginatable
 
     public function createDtoFromResponse(Response $response): CollectionCollection
     {
-        return CollectionCollection::fromArray($response->json('results'));
+        return CollectionCollection::fromArray(Payload::rows($response->json('results')));
     }
 }
