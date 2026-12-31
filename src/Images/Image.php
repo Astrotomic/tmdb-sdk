@@ -14,7 +14,7 @@ abstract class Image implements Arrayable, Htmlable, Jsonable, JsonSerializable,
 {
     public const SIZE_ORIGINAL = null;
 
-    protected ?int $size;
+    protected ?int $size = null;
 
     final public function __construct(
         public readonly ?string $path,
