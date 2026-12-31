@@ -1,10 +1,22 @@
 <?php
 
+namespace Tests\Feature\Requests\Credits;
+
 use Astrotomic\Tmdb\Data\Credit;
+use PHPUnit\Framework\Attributes\DataProviderExternal;
+use PHPUnit\Framework\Attributes\Group;
+use Tests\Datasets\Credits;
+use Tests\TestCase;
 
-it('responds with credit details data', function (string $id): void {
-    $data = $this->tmdb->credits()->getDetails($id);
+final class GetDetailsRequestTest extends TestCase
+{
+    #[Group('credits')]
+    #[Group('getDetails')]
+    #[DataProviderExternal(Credits::class, 'credit_ids')]
+    public function test_response(string $id): void
+    {
+        $data = $this->tmdb->credits()->getDetails($id);
 
-    expect($data)
-        ->toBeInstanceOf(Credit::class);
-})->group('credits', 'getDetails')->with('credit_ids');
+        self::assertInstanceOf(Credit::class, $data);
+    }
+}

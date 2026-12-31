@@ -22,7 +22,7 @@ class CreditCollection extends IlluminateCollection
     public static function fromArray(?array $data): self
     {
         return new static(array_map(
-            fn (array $item) => Credit::fromArray($item),
+            Credit::fromArray(...),
             $data ?? []
         ));
     }

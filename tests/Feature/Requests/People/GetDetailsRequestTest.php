@@ -1,10 +1,22 @@
 <?php
 
+namespace Tests\Feature\Requests\People;
+
 use Astrotomic\Tmdb\Data\Person;
+use PHPUnit\Framework\Attributes\DataProviderExternal;
+use PHPUnit\Framework\Attributes\Group;
+use Tests\Datasets\People;
+use Tests\TestCase;
 
-it('responds with person details data', function (int $id): void {
-    $data = $this->tmdb->people()->getDetails($id);
+final class GetDetailsRequestTest extends TestCase
+{
+    #[Group('people')]
+    #[Group('getDetails')]
+    #[DataProviderExternal(People::class, 'person_ids')]
+    public function test_response(int $id): void
+    {
+        $data = $this->tmdb->people()->getDetails($id);
 
-    expect($data)
-        ->toBeInstanceOf(Person::class);
-})->group('people', 'getDetails')->with('person_ids');
+        self::assertInstanceOf(Person::class, $data);
+    }
+}

@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace Astrotomic\Tmdb\Paginators;
 
+use Illuminate\Support\Collection;
 use Saloon\Http\Request;
 use Saloon\Http\Response;
+use UnexpectedValueException;
 
 class PagedPaginator extends \Saloon\PaginationPlugin\PagedPaginator
 {
@@ -16,6 +18,11 @@ class PagedPaginator extends \Saloon\PaginationPlugin\PagedPaginator
 
     protected function getPageItems(Response $response, Request $request): array
     {
-        return $response->dto()->all();
+        $dto = $response->dto();
+        if (! $dto instanceof Collection) {
+            throw new UnexpectedValueException('Expected a collection DTO for pagination');
+        }
+
+        return $dto->all();
     }
 }

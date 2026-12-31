@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Astrotomic\Tmdb\Data;
 
 use Astrotomic\Tmdb\Images\Logo;
+use Astrotomic\Tmdb\Support\Type;
 
 readonly class WatchProvider
 {
@@ -18,10 +19,10 @@ readonly class WatchProvider
     public static function fromArray(array $data): self
     {
         return new static(
-            providerId: $data['provider_id'],
-            providerName: $data['provider_name'],
-            displayPriority: $data['display_priority'],
-            logoPath: $data['logo_path'],
+            providerId: Type::integer($data['provider_id']),
+            providerName: Type::string($data['provider_name']),
+            displayPriority: Type::integer($data['display_priority']),
+            logoPath: Type::string($data['logo_path']),
         );
     }
 

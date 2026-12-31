@@ -4,31 +4,31 @@ declare(strict_types=1);
 
 namespace Astrotomic\Tmdb\Images;
 
+use Astrotomic\Tmdb\Enums\PosterSize;
+
 class Poster extends Image
 {
-    public const SIZE_W92 = 92;
+    protected PosterSize $size = PosterSize::W780;
 
-    public const SIZE_W154 = 154;
+    public function size(PosterSize $size): static
+    {
+        $this->size = $size;
 
-    public const SIZE_W185 = 185;
+        return $this;
+    }
 
-    public const SIZE_W342 = 342;
-
-    public const SIZE_W500 = 500;
-
-    public const SIZE_W780 = 780;
-
-    protected ?int $size = self::SIZE_W780;
+    protected function sizeValue(): string
+    {
+        return $this->size->value;
+    }
 
     public function width(): int
     {
-        return $this->size ?? 2000;
+        return $this->sizeWidth() ?? 2000;
     }
 
     public function height(): int
     {
-        return $this->size
-            ? (int) floor($this->size / 2 * 3)
-            : 3000;
+        return (int) floor($this->width() / 2 * 3);
     }
 }

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Astrotomic\Tmdb\Data;
 
 use Astrotomic\Tmdb\Images\Logo;
+use Astrotomic\Tmdb\Support\Type;
 
 readonly class Network
 {
@@ -18,10 +19,10 @@ readonly class Network
     public static function fromArray(array $data): self
     {
         return new static(
-            id: $data['id'],
-            logoPath: $data['logo_path'],
-            name: $data['name'],
-            originCountry: $data['origin_country'],
+            id: Type::integer($data['id']),
+            logoPath: Type::string($data['logo_path'], nullable: true),
+            name: Type::string($data['name']),
+            originCountry: Type::string($data['origin_country']),
         );
     }
 

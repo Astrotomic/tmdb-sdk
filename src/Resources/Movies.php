@@ -18,77 +18,78 @@ use Astrotomic\Tmdb\Requests\Movies\GetSimilarRequest;
 use Astrotomic\Tmdb\Requests\Movies\GetTopRatedRequest;
 use Astrotomic\Tmdb\Requests\Movies\GetUpcomingRequest;
 use Astrotomic\Tmdb\Requests\Movies\GetWatchProvidersRequest;
+use Astrotomic\Tmdb\Support\Type;
 use Saloon\Http\BaseResource;
 
 class Movies extends BaseResource
 {
     public function getDetails(int $id): Movie
     {
-        return $this->connector->send(
+        return Type::dto($this->connector->send(
             new GetDetailsRequest($id)
-        )->dto();
+        )->dto(), Movie::class);
     }
 
     public function getSimilar(int $id): MovieCollection
     {
-        return $this->connector->send(
+        return Type::dto($this->connector->send(
             new GetSimilarRequest($id)
-        )->dto();
+        )->dto(), MovieCollection::class);
     }
 
     public function getRecommendations(int $id): MovieCollection
     {
-        return $this->connector->send(
+        return Type::dto($this->connector->send(
             new GetRecommendationsRequest($id)
-        )->dto();
+        )->dto(), MovieCollection::class);
     }
 
     public function getNowPlaying(): MovieCollection
     {
-        return $this->connector->send(
+        return Type::dto($this->connector->send(
             new GetNowPlayingRequest
-        )->dto();
+        )->dto(), MovieCollection::class);
     }
 
     public function getPopular(): MovieCollection
     {
-        return $this->connector->send(
+        return Type::dto($this->connector->send(
             new GetPopularRequest
-        )->dto();
+        )->dto(), MovieCollection::class);
     }
 
     public function getTopRated(): MovieCollection
     {
-        return $this->connector->send(
+        return Type::dto($this->connector->send(
             new GetTopRatedRequest
-        )->dto();
+        )->dto(), MovieCollection::class);
     }
 
     public function getUpcoming(): MovieCollection
     {
-        return $this->connector->send(
+        return Type::dto($this->connector->send(
             new GetUpcomingRequest
-        )->dto();
+        )->dto(), MovieCollection::class);
     }
 
     public function getSearch(string $query, ?int $year = null): MovieCollection
     {
-        return $this->connector->send(
+        return Type::dto($this->connector->send(
             new GetSearchRequest($query, $year)
-        )->dto();
+        )->dto(), MovieCollection::class);
     }
 
     public function getCredits(int $id): CreditList
     {
-        return $this->connector->send(
+        return Type::dto($this->connector->send(
             new GetCreditsRequest($id)
-        )->dto();
+        )->dto(), CreditList::class);
     }
 
     public function getWatchProviders(int $id): CountryWatchProviderCollection
     {
-        return $this->connector->send(
+        return Type::dto($this->connector->send(
             new GetWatchProvidersRequest($id)
-        )->dto();
+        )->dto(), CountryWatchProviderCollection::class);
     }
 }

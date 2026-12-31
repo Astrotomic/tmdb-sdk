@@ -22,7 +22,7 @@ class RegionCollection extends IlluminateCollection
     public static function fromArray(?array $data): self
     {
         return new static(array_map(
-            fn (array $item) => Region::fromArray($item),
+            Region::fromArray(...),
             $data ?? []
         ));
     }

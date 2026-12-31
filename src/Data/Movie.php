@@ -11,6 +11,7 @@ use Astrotomic\Tmdb\Collections\LanguageCollection;
 use Astrotomic\Tmdb\Enums\MovieStatus;
 use Astrotomic\Tmdb\Images\Backdrop;
 use Astrotomic\Tmdb\Images\Poster;
+use Astrotomic\Tmdb\Support\Type;
 use Carbon\CarbonImmutable;
 use Carbon\CarbonInterval;
 
@@ -47,31 +48,31 @@ readonly class Movie
     public static function fromArray(array $data): self
     {
         return new static(
-            adult: $data['adult'],
-            backdropPath: $data['backdrop_path'],
-            collection: empty($data['belongs_to_collection']) ? null : Collection::fromArray($data['belongs_to_collection']),
-            budget: $data['budget'] ?? null,
-            genres: GenreCollection::fromArray($data['genres'] ?? null),
-            homepage: $data['homepage'] ?? null,
-            id: $data['id'],
-            imdbId: $data['imdb_id'] ?? null,
-            originalLanguage: $data['original_language'],
-            originalTitle: $data['original_title'],
-            overview: $data['overview'],
-            popularity: $data['popularity'] ?? null,
-            posterPath: $data['poster_path'],
-            productionCompanies: CompanyCollection::fromArray($data['production_companies'] ?? null),
-            productionCountries: CountryCollection::fromArray($data['production_countries'] ?? null),
-            releaseDate: empty($data['release_date']) ? null : CarbonImmutable::parse($data['release_date']),
-            revenue: $data['revenue'] ?? null,
+            adult: Type::boolean($data['adult']),
+            backdropPath: Type::string($data['backdrop_path'], nullable: true),
+            collection: empty($data['belongs_to_collection']) ? null : Collection::fromArray(Type::arrayValue($data['belongs_to_collection'])),
+            budget: Type::integer($data['budget'] ?? null, nullable: true),
+            genres: GenreCollection::fromArray(Type::rows($data['genres'] ?? null)),
+            homepage: Type::string($data['homepage'] ?? null, nullable: true),
+            id: Type::integer($data['id']),
+            imdbId: Type::string($data['imdb_id'] ?? null, nullable: true),
+            originalLanguage: Type::string($data['original_language']),
+            originalTitle: Type::string($data['original_title']),
+            overview: Type::string($data['overview'], nullable: true),
+            popularity: Type::number($data['popularity'] ?? null, nullable: true),
+            posterPath: Type::string($data['poster_path'], nullable: true),
+            productionCompanies: CompanyCollection::fromArray(Type::rows($data['production_companies'] ?? null)),
+            productionCountries: CountryCollection::fromArray(Type::rows($data['production_countries'] ?? null)),
+            releaseDate: empty($data['release_date']) ? null : CarbonImmutable::parse(Type::string($data['release_date'])),
+            revenue: Type::integer($data['revenue'] ?? null, nullable: true),
             runtime: empty($data['runtime']) ? null : CarbonInterval::minutes($data['runtime'])->cascade(),
-            spokenLanguages: LanguageCollection::fromArray($data['spoken_languages'] ?? null),
-            status: empty($data['status']) ? null : MovieStatus::from($data['status']),
-            tagline: $data['tagline'] ?? null,
-            title: $data['title'],
-            video: $data['video'] ?? null,
-            voteAverage: $data['vote_average'] ?? null,
-            voteCount: $data['vote_count'] ?? null,
+            spokenLanguages: LanguageCollection::fromArray(Type::rows($data['spoken_languages'] ?? null)),
+            status: empty($data['status']) ? null : MovieStatus::from(Type::enumValue($data['status'])),
+            tagline: Type::string($data['tagline'] ?? null, nullable: true),
+            title: Type::string($data['title']),
+            video: Type::boolean($data['video'] ?? null, nullable: true),
+            voteAverage: Type::number($data['vote_average'] ?? null, nullable: true),
+            voteCount: Type::integer($data['vote_count'] ?? null, nullable: true),
         );
     }
 

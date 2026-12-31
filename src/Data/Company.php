@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Astrotomic\Tmdb\Data;
 
+use Astrotomic\Tmdb\Support\Type;
+
 readonly class Company
 {
     final public function __construct(
@@ -20,14 +22,14 @@ readonly class Company
     public static function fromArray(array $data): self
     {
         return new static(
-            id: $data['id'],
-            name: $data['name'],
-            originCountry: $data['origin_country'],
-            logoPath: $data['logo_path'],
-            description: $data['description'] ?? null,
-            headquarters: $data['headquarters'] ?? null,
-            homepage: $data['homepage'] ?? null,
-            parentCompany: empty($data['parent_company']) ? null : self::fromArray($data['parent_company']),
+            id: Type::integer($data['id']),
+            name: Type::string($data['name']),
+            originCountry: Type::string($data['origin_country'], nullable: true),
+            logoPath: Type::string($data['logo_path'], nullable: true),
+            description: Type::string($data['description'] ?? null, nullable: true),
+            headquarters: Type::string($data['headquarters'] ?? null, nullable: true),
+            homepage: Type::string($data['homepage'] ?? null, nullable: true),
+            parentCompany: empty($data['parent_company']) ? null : self::fromArray(Type::arrayValue($data['parent_company'])),
         );
     }
 }
