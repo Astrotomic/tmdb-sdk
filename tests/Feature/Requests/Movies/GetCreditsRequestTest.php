@@ -1,12 +1,24 @@
 <?php
 
+namespace Tests\Feature\Requests\Movies;
+
 use Astrotomic\Tmdb\Data\PersonCredit;
+use PHPUnit\Framework\Attributes\DataProviderExternal;
+use PHPUnit\Framework\Attributes\Group;
+use Tests\Datasets\Movies;
+use Tests\TestCase;
 
-it('responds with movie credits data', function (int $id): void {
-    $data = $this->tmdb->movies()->getCredits($id);
+final class GetCreditsRequestTest extends TestCase
+{
+    #[Group('movies')]
+    #[Group('getCredits')]
+    #[DataProviderExternal(Movies::class, 'movie_ids')]
+    public function testResponse(int $id): void
+    {
+        $data = $this->tmdb->movies()->getCredits($id);
 
-    expect($data)
-        ->id->toBeInt()
-        ->cast->each->toBeInstanceOf(PersonCredit::class)
-        ->crew->each->toBeInstanceOf(PersonCredit::class);
-})->group('movies', 'getCredits')->with('movie_ids');
+        self::assertIsInt($data->id);
+        self::assertContainsOnlyInstancesOf(PersonCredit::class, $data->cast);
+        self::assertContainsOnlyInstancesOf(PersonCredit::class, $data->crew);
+    }
+}

@@ -28,9 +28,9 @@
     "require-dev": {
         "astrotomic/phpunit-assertions": "^0.16.0",
         "laravel/pint": "^1.33.0",
-        "pestphp/pest": "^4.7.8",
-        "pestphp/pest-plugin-type-coverage": "^4.0.6",
-        "phpstan/phpstan": "~2.3.0",
+        "phpstan/phpstan": "^2.4.1",
+        "phpunit/phpunit": "^12.5 || ^13.0",
+        "rector/rector": "^2.0",
         "vlucas/phpdotenv": "^5.8.1"
     },
     "suggest": {
@@ -49,7 +49,6 @@
     },
     "config": {
         "allow-plugins": {
-            "pestphp/pest-plugin": true,
             "dealerdirect/phpcodesniffer-composer-installer": true
         },
         "optimize-autoloader": true,
@@ -71,8 +70,9 @@
         "fix": "@php vendor/bin/pint",
         "normalize": "echo 'composer global require ergebnis/composer-normalize'",
         "phpstan": "@php vendor/bin/phpstan analyse --memory-limit=2G",
-        "test": "@php -d memory_limit=-1 vendor/bin/pest",
-        "test-coverage": "XDEBUG_MODE=coverage @php -d memory_limit=-1 vendor/bin/pest --coverage-html=.coverage",
-        "thanks": "echo 'composer global require symfony/thanks'"
+        "test": "@php -d memory_limit=-1 vendor/bin/phpunit",
+        "test-coverage": "XDEBUG_MODE=coverage @php -d memory_limit=-1 vendor/bin/phpunit --coverage-html=.coverage",
+        "thanks": "echo 'composer global require symfony/thanks'",
+        "rector": "@php vendor/bin/rector process"
     }
 }

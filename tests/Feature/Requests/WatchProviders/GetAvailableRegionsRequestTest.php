@@ -1,12 +1,21 @@
 <?php
 
+namespace Tests\Feature\Requests\WatchProviders;
+
 use Astrotomic\Tmdb\Collections\RegionCollection;
 use Astrotomic\Tmdb\Data\Region;
+use PHPUnit\Framework\Attributes\Group;
+use Tests\TestCase;
 
-it('responds with available regions data', function (): void {
-    $data = $this->tmdb->watchProviders()->getAvailableRegions();
+final class GetAvailableRegionsRequestTest extends TestCase
+{
+    #[Group('watchProviders')]
+    #[Group('getAvailableRegions')]
+    public function testResponse(): void
+    {
+        $data = $this->tmdb->watchProviders()->getAvailableRegions();
 
-    expect($data)
-        ->toBeInstanceOf(RegionCollection::class)
-        ->each->toBeInstanceOf(Region::class);
-})->group('watchProviders', 'getAvailableRegions');
+        self::assertInstanceOf(RegionCollection::class, $data);
+        self::assertContainsOnlyInstancesOf(Region::class, $data);
+    }
+}

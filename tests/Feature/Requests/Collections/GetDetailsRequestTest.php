@@ -1,10 +1,22 @@
 <?php
 
+namespace Tests\Feature\Requests\Collections;
+
 use Astrotomic\Tmdb\Data\Collection;
+use PHPUnit\Framework\Attributes\DataProviderExternal;
+use PHPUnit\Framework\Attributes\Group;
+use Tests\Datasets\Collections;
+use Tests\TestCase;
 
-it('responds with collection details data', function (int $id): void {
-    $data = $this->tmdb->collections()->getDetails($id);
+final class GetDetailsRequestTest extends TestCase
+{
+    #[Group('collections')]
+    #[Group('getDetails')]
+    #[DataProviderExternal(Collections::class, 'collection_ids')]
+    public function testResponse(int $id): void
+    {
+        $data = $this->tmdb->collections()->getDetails($id);
 
-    expect($data)
-        ->toBeInstanceOf(Collection::class);
-})->group('collections', 'getDetails')->with('collection_ids');
+        self::assertInstanceOf(Collection::class, $data);
+    }
+}

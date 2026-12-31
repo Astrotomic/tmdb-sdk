@@ -1,12 +1,21 @@
 <?php
 
+namespace Tests\Feature\Requests\Genres;
+
 use Astrotomic\Tmdb\Collections\GenreCollection;
 use Astrotomic\Tmdb\Data\Genre;
+use PHPUnit\Framework\Attributes\Group;
+use Tests\TestCase;
 
-it('responds with list of tv genres data', function (): void {
-    $data = $this->tmdb->genres()->getTvList();
+final class GetTvListRequestTest extends TestCase
+{
+    #[Group('genres')]
+    #[Group('getTvList')]
+    public function testResponse(): void
+    {
+        $data = $this->tmdb->genres()->getTvList();
 
-    expect($data)
-        ->toBeInstanceOf(GenreCollection::class)
-        ->each->toBeInstanceOf(Genre::class);
-})->group('genres', 'getTvList');
+        self::assertInstanceOf(GenreCollection::class, $data);
+        self::assertContainsOnlyInstancesOf(Genre::class, $data);
+    }
+}

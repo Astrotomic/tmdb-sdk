@@ -1,12 +1,24 @@
 <?php
 
+namespace Tests\Feature\Requests\Movies;
+
 use Astrotomic\Tmdb\Collections\CountryWatchProviderCollection;
 use Astrotomic\Tmdb\Data\CountryWatchProvider;
+use PHPUnit\Framework\Attributes\DataProviderExternal;
+use PHPUnit\Framework\Attributes\Group;
+use Tests\Datasets\Movies;
+use Tests\TestCase;
 
-it('responds with movie watch providers data', function (int $id): void {
-    $data = $this->tmdb->movies()->getWatchProviders($id);
+final class GetWatchProvidersRequestTest extends TestCase
+{
+    #[Group('movies')]
+    #[Group('getWatchProviders')]
+    #[DataProviderExternal(Movies::class, 'movie_ids')]
+    public function testResponse(int $id): void
+    {
+        $data = $this->tmdb->movies()->getWatchProviders($id);
 
-    expect($data)
-        ->toBeInstanceOf(CountryWatchProviderCollection::class)
-        ->each->toBeInstanceOf(CountryWatchProvider::class);
-})->group('movies', 'getWatchProviders')->with('movie_ids');
+        self::assertInstanceOf(CountryWatchProviderCollection::class, $data);
+        self::assertContainsOnlyInstancesOf(CountryWatchProvider::class, $data);
+    }
+}

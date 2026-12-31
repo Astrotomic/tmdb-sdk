@@ -1,12 +1,24 @@
 <?php
 
+namespace Tests\Feature\Requests\Movies;
+
 use Astrotomic\Tmdb\Collections\MovieCollection;
 use Astrotomic\Tmdb\Data\Movie;
+use PHPUnit\Framework\Attributes\DataProviderExternal;
+use PHPUnit\Framework\Attributes\Group;
+use Tests\Datasets\Movies;
+use Tests\TestCase;
 
-it('responds with movie details data', function (int $id): void {
-    $data = $this->tmdb->movies()->getSimilar($id);
+final class GetSimilarRequestTest extends TestCase
+{
+    #[Group('movies')]
+    #[Group('getSimilar')]
+    #[DataProviderExternal(Movies::class, 'movie_ids')]
+    public function testResponse(int $id): void
+    {
+        $data = $this->tmdb->movies()->getSimilar($id);
 
-    expect($data)
-        ->toBeInstanceOf(MovieCollection::class)
-        ->each->toBeInstanceOf(Movie::class);
-})->group('movies', 'getSimilar')->with('movie_ids');
+        self::assertInstanceOf(MovieCollection::class, $data);
+        self::assertContainsOnlyInstancesOf(Movie::class, $data);
+    }
+}

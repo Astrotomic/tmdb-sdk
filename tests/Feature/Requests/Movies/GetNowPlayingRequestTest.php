@@ -1,12 +1,21 @@
 <?php
 
+namespace Tests\Feature\Requests\Movies;
+
 use Astrotomic\Tmdb\Collections\MovieCollection;
 use Astrotomic\Tmdb\Data\Movie;
+use PHPUnit\Framework\Attributes\Group;
+use Tests\TestCase;
 
-it('responds with movie collection data', function (): void {
-    $data = $this->tmdb->movies()->getNowPlaying();
+final class GetNowPlayingRequestTest extends TestCase
+{
+    #[Group('movies')]
+    #[Group('getNowPlaying')]
+    public function testResponse(): void
+    {
+        $data = $this->tmdb->movies()->getNowPlaying();
 
-    expect($data)
-        ->toBeInstanceOf(MovieCollection::class)
-        ->each->toBeInstanceOf(Movie::class);
-})->group('movies', 'getNowPlaying');
+        self::assertInstanceOf(MovieCollection::class, $data);
+        self::assertContainsOnlyInstancesOf(Movie::class, $data);
+    }
+}
