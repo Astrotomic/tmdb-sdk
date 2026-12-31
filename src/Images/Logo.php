@@ -4,25 +4,27 @@ declare(strict_types=1);
 
 namespace Astrotomic\Tmdb\Images;
 
+use Astrotomic\Tmdb\Enums\LogoSize;
+
 class Logo extends Image
 {
-    public const int SIZE_W45 = 45;
+    protected LogoSize $size = LogoSize::W92;
 
-    public const int SIZE_W92 = 92;
+    public function size(LogoSize $size): static
+    {
+        $this->size = $size;
 
-    public const int SIZE_W154 = 154;
+        return $this;
+    }
 
-    public const int SIZE_W185 = 185;
-
-    public const int SIZE_W300 = 300;
-
-    public const int SIZE_W500 = 500;
-
-    protected ?int $size = self::SIZE_W92;
+    protected function sizeValue(): string
+    {
+        return $this->size->value;
+    }
 
     public function width(): int
     {
-        return $this->size ?? self::SIZE_W92;
+        return $this->sizeWidth() ?? 92;
     }
 
     public function height(): int

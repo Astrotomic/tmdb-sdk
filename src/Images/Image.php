@@ -12,20 +12,18 @@ use Stringable;
 
 abstract class Image implements Arrayable, Htmlable, Jsonable, JsonSerializable, Stringable
 {
-    public const null SIZE_ORIGINAL = null;
-
-    protected ?int $size = null;
-
     final public function __construct(
         public readonly ?string $path,
         public readonly ?string $alt = null,
     ) {}
 
-    public function size(?int $size): self
-    {
-        $this->size = $size;
+    abstract protected function sizeValue(): string;
 
-        return $this;
+    protected function sizeWidth(): ?int
+    {
+        $size = $this->sizeValue();
+
+        return $size === 'original' ? null : (int) substr($size, 1);
     }
 
     abstract public function width(): int;
@@ -41,9 +39,7 @@ abstract class Image implements Arrayable, Htmlable, Jsonable, JsonSerializable,
         return sprintf(
             '%s/%s/%s',
             'https://image.tmdb.org/t/p',
-            $this->size
-                ? "w{$this->size}"
-                : 'original',
+            $this->sizeValue(),
             ltrim($this->path, '/')
         );
     }
@@ -74,7 +70,7 @@ abstract class Image implements Arrayable, Htmlable, Jsonable, JsonSerializable,
             'url' => $this->url(),
             'fallback_url' => $this->fallback(),
             'alt' => $this->alt,
-            'size' => $this->size,
+            'size' => $this->sizeValue(),
             'width' => $this->width(),
             'height' => $this->height(),
         ];
