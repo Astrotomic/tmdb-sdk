@@ -13,8 +13,8 @@ jobs:
       - uses: actions/checkout@v7
       - uses: shivammathur/setup-php@v2
         with:
-          php-version: 8.2
+          php-version: '8.5'
           extensions: curl, json
           coverage: none
-      - run: composer install --prefer-dist --no-progress --no-interaction --no-suggest
+      - run: composer install --prefer-dist --no-progress --no-interaction
       - run: vendor/bin/pint --test
