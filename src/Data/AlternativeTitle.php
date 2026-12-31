@@ -20,7 +20,7 @@ readonly class AlternativeTitle
     {
         return new static(
             id: Type::integer($data['id']),
-            titles: array_map(Title::fromArray(...), Type::rows($data['titles'] ?? null) ?? []),
+            titles: array_map(Title::fromArray(...), Type::rows($data['titles'] ?? $data['results'] ?? null) ?? []),
         );
     }
 }
