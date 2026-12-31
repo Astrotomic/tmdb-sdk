@@ -2,8 +2,7 @@ parameters:
     paths:
         - src
 
-    # The level 9 is the highest level
-    level: 8
+    level: 10
 
     reportUnmatchedIgnoredErrors: false
     ignoreErrors:
@@ -14,3 +13,13 @@ parameters:
         - message: '#Method Astrotomic\\Tmdb\\Collections\\\w+Collection::fromArray\(\) should return Astrotomic\\Tmdb\\Collections\\\w+Collection but returns Illuminate\\Support\\Collection<\(int\|string\), Astrotomic\\Tmdb\\Data\\\w+>.#'
           paths:
               - src/Collections/*
+
+services:
+    -
+        class: Tests\Rules\ArchitectureRule
+        tags:
+            - phpstan.rules.rule
+    -
+        class: Tests\Rules\TypedClassConstantRule
+        tags:
+            - phpstan.rules.rule

@@ -4,25 +4,31 @@ declare(strict_types=1);
 
 namespace Astrotomic\Tmdb\Images;
 
+use Astrotomic\Tmdb\Enums\BackdropSize;
+
 class Backdrop extends Image
 {
-    public const SIZE_W300 = 300;
+    protected BackdropSize $size = BackdropSize::W1280;
 
-    public const SIZE_W780 = 780;
+    public function size(BackdropSize $size): static
+    {
+        $this->size = $size;
 
-    public const SIZE_W1280 = 1280;
+        return $this;
+    }
 
-    protected ?int $size = self::SIZE_W1280;
+    protected function sizeValue(): string
+    {
+        return $this->size->value;
+    }
 
     public function width(): int
     {
-        return $this->size ?? 1920;
+        return $this->sizeWidth() ?? 1920;
     }
 
     public function height(): int
     {
-        return $this->size
-            ? (int) floor($this->size / 16 * 9)
-            : 1080;
+        return (int) floor($this->width() / 16 * 9);
     }
 }

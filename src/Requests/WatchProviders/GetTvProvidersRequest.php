@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Astrotomic\Tmdb\Requests\WatchProviders;
 
 use Astrotomic\Tmdb\Collections\WatchProviderCollection;
+use Astrotomic\Tmdb\Support\Type;
 use Saloon\Enums\Method;
 use Saloon\Http\Request;
 use Saloon\Http\Response;
@@ -26,6 +27,6 @@ class GetTvProvidersRequest extends Request
 
     public function createDtoFromResponse(Response $response): WatchProviderCollection
     {
-        return WatchProviderCollection::fromArray($response->json('results'));
+        return WatchProviderCollection::fromArray(Type::rows($response->json('results')));
     }
 }

@@ -1,12 +1,24 @@
 <?php
 
+namespace Tests\Feature\Requests\Movies;
+
 use Astrotomic\Tmdb\Collections\MovieCollection;
 use Astrotomic\Tmdb\Data\Movie;
+use PHPUnit\Framework\Attributes\DataProviderExternal;
+use PHPUnit\Framework\Attributes\Group;
+use Tests\Datasets\Movies;
+use Tests\TestCase;
 
-it('responds with movie details data', function (int $id): void {
-    $data = $this->tmdb->movies()->getRecommendations($id);
+final class GetRecommendationsRequestTest extends TestCase
+{
+    #[Group('movies')]
+    #[Group('getRecommendations')]
+    #[DataProviderExternal(Movies::class, 'movie_ids')]
+    public function test_response(int $id): void
+    {
+        $data = $this->tmdb->movies()->getRecommendations($id);
 
-    expect($data)
-        ->toBeInstanceOf(MovieCollection::class)
-        ->each->toBeInstanceOf(Movie::class);
-})->group('movies', 'getRecommendations')->with('movie_ids');
+        self::assertInstanceOf(MovieCollection::class, $data);
+        self::assertContainsOnlyInstancesOf(Movie::class, $data);
+    }
+}

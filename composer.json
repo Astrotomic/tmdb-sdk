@@ -16,23 +16,22 @@
         "source": "https://github.com/Astrotomic/tmdb-sdk"
     },
     "require": {
-        "php": "^8.2",
+        "php": "^8.3",
         "ext-json": "*",
-        "illuminate/collections": "^11.0",
-        "illuminate/contracts": "^11.0",
-        "illuminate/support": "^11.0",
-        "nesbot/carbon": "^2.31 || ^3.0",
-        "saloonphp/pagination-plugin": "^2.0",
-        "saloonphp/saloon": "^3.0"
+        "illuminate/collections": "^12.0 || ^13.0",
+        "illuminate/contracts": "^12.0 || ^13.0",
+        "illuminate/support": "^12.0 || ^13.0",
+        "nesbot/carbon": "^3.17.0",
+        "saloonphp/pagination-plugin": "^2.3.1",
+        "saloonphp/saloon": "^4.5.3"
     },
     "require-dev": {
-        "astrotomic/phpunit-assertions": "^0.11.0",
-        "laravel/pint": "^1.16.2",
-        "pestphp/pest": "^2.34.9",
-        "pestphp/pest-plugin-type-coverage": "^2.8",
-        "phpstan/phpstan": "^1.11.7",
-        "spatie/ray": "^1.41.2",
-        "vlucas/phpdotenv": "^5.6"
+        "astrotomic/phpunit-assertions": "^0.16.0",
+        "laravel/pint": "^1.33.0",
+        "phpstan/phpstan": "^2.4.1",
+        "phpunit/phpunit": "^12.5 || ^13.0",
+        "rector/rector": "^2.0",
+        "vlucas/phpdotenv": "^5.8.1"
     },
     "suggest": {
         "astrotomic/iso639": "Allows to retrieve additional data for ISO-639 responses.",
@@ -50,7 +49,6 @@
     },
     "config": {
         "allow-plugins": {
-            "pestphp/pest-plugin": true,
             "dealerdirect/phpcodesniffer-composer-installer": true
         },
         "optimize-autoloader": true,
@@ -72,8 +70,9 @@
         "fix": "@php vendor/bin/pint",
         "normalize": "echo 'composer global require ergebnis/composer-normalize'",
         "phpstan": "@php vendor/bin/phpstan analyse --memory-limit=2G",
-        "test": "@php -d memory_limit=-1 vendor/bin/pest",
-        "test-coverage": "XDEBUG_MODE=coverage @php -d memory_limit=-1 vendor/bin/pest --coverage-html=.coverage",
-        "thanks": "echo 'composer global require symfony/thanks'"
+        "test": "@php -d memory_limit=-1 vendor/bin/phpunit",
+        "test-coverage": "XDEBUG_MODE=coverage @php -d memory_limit=-1 vendor/bin/phpunit --coverage-html=.coverage",
+        "thanks": "echo 'composer global require symfony/thanks'",
+        "rector": "@php vendor/bin/rector process"
     }
 }

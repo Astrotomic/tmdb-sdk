@@ -22,7 +22,7 @@ class CompanyCollection extends IlluminateCollection
     public static function fromArray(?array $data): self
     {
         return new static(array_map(
-            fn (array $item) => Company::fromArray($item),
+            Company::fromArray(...),
             $data ?? []
         ));
     }

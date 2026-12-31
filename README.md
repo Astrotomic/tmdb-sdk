@@ -20,3 +20,17 @@ use Astrotomic\Tmdb\TMDB;
 
 $tmdb = new TMDB($token);
 ```
+
+### Image sizes
+
+Image sizes are represented by image-specific enums, using the exact TMDB URL values.
+
+```php
+use Astrotomic\Tmdb\Enums\BackdropSize;
+use Astrotomic\Tmdb\Enums\PosterSize;
+
+$movie = $tmdb->movies()->getDetails(550);
+
+$movie->poster()->size(PosterSize::W500)->url();
+$movie->backdrop()->size(BackdropSize::Original)->url();
+```
