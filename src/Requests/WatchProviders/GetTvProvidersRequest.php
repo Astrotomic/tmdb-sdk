@@ -20,6 +20,13 @@ class GetTvProvidersRequest extends Request
 
     protected Method $method = Method::GET;
 
+    public function __construct(public readonly ?string $watchRegion = null) {}
+
+    public function defaultQuery(): array
+    {
+        return $this->watchRegion === null ? [] : ['watch_region' => $this->watchRegion];
+    }
+
     public function resolveEndpoint(): string
     {
         return '/watch/providers/tv';

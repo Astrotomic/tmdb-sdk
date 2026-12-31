@@ -21,17 +21,17 @@ class WatchProviders extends BaseResource
         )->dto(), RegionCollection::class);
     }
 
-    public function getMovieProviders(): WatchProviderCollection
+    public function getMovieProviders(?string $watchRegion = null): WatchProviderCollection
     {
         return Type::dto($this->connector->send(
-            new GetMovieProvidersRequest
+            new GetMovieProvidersRequest($watchRegion)
         )->dto(), WatchProviderCollection::class);
     }
 
-    public function getTvProviders(): WatchProviderCollection
+    public function getTvProviders(?string $watchRegion = null): WatchProviderCollection
     {
         return Type::dto($this->connector->send(
-            new GetTvProvidersRequest
+            new GetTvProvidersRequest($watchRegion)
         )->dto(), WatchProviderCollection::class);
     }
 }

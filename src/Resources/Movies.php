@@ -7,16 +7,20 @@ namespace Astrotomic\Tmdb\Resources;
 use Astrotomic\Tmdb\Collections\CountryWatchProviderCollection;
 use Astrotomic\Tmdb\Collections\MovieCollection;
 use Astrotomic\Tmdb\Data\CreditList;
+use Astrotomic\Tmdb\Data\ImageList;
 use Astrotomic\Tmdb\Data\Movie;
+use Astrotomic\Tmdb\Data\TranslationList;
 use Astrotomic\Tmdb\Enums\MovieAppendToResponse;
 use Astrotomic\Tmdb\Requests\Movies\GetCreditsRequest;
 use Astrotomic\Tmdb\Requests\Movies\GetDetailsRequest;
+use Astrotomic\Tmdb\Requests\Movies\GetImagesRequest;
 use Astrotomic\Tmdb\Requests\Movies\GetNowPlayingRequest;
 use Astrotomic\Tmdb\Requests\Movies\GetPopularRequest;
 use Astrotomic\Tmdb\Requests\Movies\GetRecommendationsRequest;
 use Astrotomic\Tmdb\Requests\Movies\GetSearchRequest;
 use Astrotomic\Tmdb\Requests\Movies\GetSimilarRequest;
 use Astrotomic\Tmdb\Requests\Movies\GetTopRatedRequest;
+use Astrotomic\Tmdb\Requests\Movies\GetTranslationsRequest;
 use Astrotomic\Tmdb\Requests\Movies\GetUpcomingRequest;
 use Astrotomic\Tmdb\Requests\Movies\GetWatchProvidersRequest;
 use Astrotomic\Tmdb\Support\Type;
@@ -92,5 +96,18 @@ class Movies extends BaseResource
         return Type::dto($this->connector->send(
             new GetWatchProvidersRequest($id)
         )->dto(), CountryWatchProviderCollection::class);
+    }
+    public function getImages(int $id, ?string $includeImageLanguage = null): ImageList
+    {
+        return Type::dto($this->connector->send(
+            new GetImagesRequest($id, $includeImageLanguage)
+        )->dto(), ImageList::class);
+    }
+
+    public function getTranslations(int $id): TranslationList
+    {
+        return Type::dto($this->connector->send(
+            new GetTranslationsRequest($id)
+        )->dto(), TranslationList::class);
     }
 }
