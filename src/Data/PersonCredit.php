@@ -8,7 +8,7 @@ use Astrotomic\Tmdb\Enums\Department;
 use Astrotomic\Tmdb\Enums\Gender;
 use Astrotomic\Tmdb\Enums\Job;
 use Astrotomic\Tmdb\Images\Poster;
-use Astrotomic\Tmdb\Support\Payload;
+use Astrotomic\Tmdb\Support\Type;
 
 readonly class PersonCredit
 {
@@ -32,20 +32,20 @@ readonly class PersonCredit
     public static function fromArray(array $data): self
     {
         return new static(
-            adult: Payload::nullableBoolean($data['adult'] ?? null),
-            id: Payload::integer($data['id']),
-            job: empty($data['job']) ? null : Job::from(Payload::enumValue($data['job'])),
-            department: empty($data['department']) ? null : Department::from(Payload::enumValue($data['department'])),
-            knownForDepartment: empty($data['known_for_department']) ? null : Department::from(Payload::enumValue($data['known_for_department'])),
-            creditId: Payload::string($data['credit_id']),
-            name: Payload::string($data['name']),
-            originalName: Payload::string($data['original_name']),
-            gender: Gender::from(Payload::enumValue($data['gender'])),
-            profilePath: Payload::nullableString($data['profile_path']),
-            popularity: Payload::nullableNumber($data['popularity'] ?? null),
-            castId: Payload::nullableInteger($data['cast_id'] ?? null),
-            character: Payload::nullableString($data['character'] ?? null),
-            order: Payload::nullableInteger($data['order'] ?? null),
+            adult: Type::boolean($data['adult'] ?? null, nullable: true),
+            id: Type::integer($data['id']),
+            job: empty($data['job']) ? null : Job::from(Type::enumValue($data['job'])),
+            department: empty($data['department']) ? null : Department::from(Type::enumValue($data['department'])),
+            knownForDepartment: empty($data['known_for_department']) ? null : Department::from(Type::enumValue($data['known_for_department'])),
+            creditId: Type::string($data['credit_id']),
+            name: Type::string($data['name']),
+            originalName: Type::string($data['original_name']),
+            gender: Gender::from(Type::enumValue($data['gender'])),
+            profilePath: Type::string($data['profile_path'], nullable: true),
+            popularity: Type::number($data['popularity'] ?? null, nullable: true),
+            castId: Type::integer($data['cast_id'] ?? null, nullable: true),
+            character: Type::string($data['character'] ?? null, nullable: true),
+            order: Type::integer($data['order'] ?? null, nullable: true),
         );
     }
 
