@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Astrotomic\Tmdb\Data;
 
+use Astrotomic\Tmdb\Collections\TaggedImageCollection;
 use Astrotomic\Tmdb\Enums\Department;
 use Astrotomic\Tmdb\Enums\Gender;
 use Astrotomic\Tmdb\Images\Poster;
@@ -30,6 +31,14 @@ readonly class Person
         public ?string $placeOfBirth,
         public float $popularity,
         public ?string $profilePath,
+        public ?ChangeList $changes = null,
+        public ?PersonFilmography $combinedCredits = null,
+        public ?ExternalIds $externalIds = null,
+        public ?ImageList $images = null,
+        public ?PersonFilmography $movieCredits = null,
+        public ?TaggedImageCollection $taggedImages = null,
+        public ?TranslationList $translations = null,
+        public ?PersonFilmography $tvCredits = null,
     ) {}
 
     public static function fromArray(array $data): self
@@ -49,6 +58,14 @@ readonly class Person
             placeOfBirth: Type::string($data['place_of_birth'] ?? null, nullable: true),
             popularity: Type::number($data['popularity']),
             profilePath: Type::string($data['profile_path'], nullable: true),
+            changes: isset($data['changes']) ? ChangeList::fromArray(Type::arrayValue($data['changes'])) : null,
+            combinedCredits: isset($data['combined_credits']) ? PersonFilmography::fromArray(Type::arrayValue($data['combined_credits']) + ['id' => $data['id']]) : null,
+            externalIds: isset($data['external_ids']) ? ExternalIds::fromArray(Type::arrayValue($data['external_ids']) + ['id' => $data['id']]) : null,
+            images: isset($data['images']) ? ImageList::fromArray(Type::arrayValue($data['images']) + ['id' => $data['id']]) : null,
+            movieCredits: isset($data['movie_credits']) ? PersonFilmography::fromArray(Type::arrayValue($data['movie_credits']) + ['id' => $data['id']]) : null,
+            taggedImages: isset($data['tagged_images']) ? TaggedImageCollection::fromArray(Type::rows(Type::arrayValue($data['tagged_images'])['results'] ?? null)) : null,
+            translations: isset($data['translations']) ? TranslationList::fromArray(Type::arrayValue($data['translations']) + ['id' => $data['id']]) : null,
+            tvCredits: isset($data['tv_credits']) ? PersonFilmography::fromArray(Type::arrayValue($data['tv_credits']) + ['id' => $data['id']]) : null,
         );
     }
 

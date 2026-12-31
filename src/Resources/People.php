@@ -12,6 +12,7 @@ use Astrotomic\Tmdb\Data\ImageList;
 use Astrotomic\Tmdb\Data\Person;
 use Astrotomic\Tmdb\Data\PersonFilmography;
 use Astrotomic\Tmdb\Data\TranslationList;
+use Astrotomic\Tmdb\Enums\PersonAppendToResponse;
 use Astrotomic\Tmdb\Requests\People\GetChangesRequest;
 use Astrotomic\Tmdb\Requests\People\GetCombinedCreditsRequest;
 use Astrotomic\Tmdb\Requests\People\GetDetailsRequest;
@@ -29,10 +30,10 @@ use Saloon\Http\BaseResource;
 
 class People extends BaseResource
 {
-    public function getDetails(int $id): Person
+    public function getDetails(int $id, PersonAppendToResponse ...$appendToResponse): Person
     {
         return Type::dto($this->connector->send(
-            new GetDetailsRequest($id)
+            new GetDetailsRequest($id, ...$appendToResponse)
         )->dto(), Person::class);
     }
 

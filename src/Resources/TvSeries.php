@@ -25,6 +25,7 @@ use Astrotomic\Tmdb\Data\TranslationList;
 use Astrotomic\Tmdb\Data\TvSeries as TvSeriesData;
 use Astrotomic\Tmdb\Requests\TvSeries\AddRatingRequest;
 use Astrotomic\Tmdb\Requests\TvSeries\DeleteRatingRequest;
+use Astrotomic\Tmdb\Enums\TvSeriesAppendToResponse;
 use Astrotomic\Tmdb\Requests\TvSeries\GetAccountStatesRequest;
 use Astrotomic\Tmdb\Requests\TvSeries\GetAggregateCreditsRequest;
 use Astrotomic\Tmdb\Requests\TvSeries\GetAiringTodayRequest;
@@ -55,10 +56,10 @@ use Saloon\Http\BaseResource;
 
 class TvSeries extends BaseResource
 {
-    public function getDetails(int $id): TvSeriesData
+    public function getDetails(int $id, TvSeriesAppendToResponse ...$appendToResponse): TvSeriesData
     {
         return Type::dto($this->connector->send(
-            new GetDetailsRequest($id)
+            new GetDetailsRequest($id, ...$appendToResponse)
         )->dto(), TvSeriesData::class);
     }
 

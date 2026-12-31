@@ -7,4 +7,6 @@ namespace Astrotomic\Tmdb\Enums;
 enum MediaType: string
 {
     case Movie = 'movie';
+    case Tv = 'tv';
+    case Person = 'person';
 }

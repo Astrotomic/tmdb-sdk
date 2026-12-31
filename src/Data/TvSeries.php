@@ -6,11 +6,16 @@ namespace Astrotomic\Tmdb\Data;
 
 use Astrotomic\Tmdb\Collections\CompanyCollection;
 use Astrotomic\Tmdb\Collections\CountryCollection;
+use Astrotomic\Tmdb\Collections\CountryWatchProviderCollection;
 use Astrotomic\Tmdb\Collections\GenreCollection;
 use Astrotomic\Tmdb\Collections\LanguageCollection;
+use Astrotomic\Tmdb\Collections\MediaListCollection;
 use Astrotomic\Tmdb\Collections\NetworkCollection;
 use Astrotomic\Tmdb\Collections\PersonCreditCollection;
+use Astrotomic\Tmdb\Collections\ReviewCollection;
 use Astrotomic\Tmdb\Collections\TvSeasonCollection;
+use Astrotomic\Tmdb\Collections\TvSeriesSummaryCollection;
+use Astrotomic\Tmdb\Collections\VideoCollection;
 use Astrotomic\Tmdb\Enums\TvSeriesStatus;
 use Astrotomic\Tmdb\Enums\TvSeriesType;
 use Astrotomic\Tmdb\Images\Backdrop;
@@ -59,6 +64,24 @@ readonly class TvSeries
         public ?TvSeriesType $type,
         public float $voteAverage,
         public int $voteCount,
+        public ?AccountState $accountStates = null,
+        public ?AlternativeTitle $alternativeTitles = null,
+        public ?ChangeList $changes = null,
+        public ?CreditList $credits = null,
+        public ?ExternalIds $externalIds = null,
+        public ?ImageList $images = null,
+        public ?KeywordList $keywords = null,
+        public ?MediaListCollection $lists = null,
+        public ?ReviewCollection $reviews = null,
+        public ?TranslationList $translations = null,
+        public ?VideoCollection $videos = null,
+        public ?CountryWatchProviderCollection $watchProviders = null,
+        public ?AggregateCreditList $aggregateCredits = null,
+        public ?ContentRatingList $contentRatings = null,
+        public ?EpisodeGroupList $episodeGroups = null,
+        public ?ScreenedEpisodeList $screenedTheatrically = null,
+        public ?TvSeriesSummaryCollection $similar = null,
+        public ?TvSeriesSummaryCollection $recommendations = null,
     ) {}
 
     public static function fromArray(array $data): self
@@ -96,6 +119,24 @@ readonly class TvSeries
             type: empty($data['type']) ? null : TvSeriesType::from(Type::enumValue($data['type'])),
             voteAverage: Type::number($data['vote_average']),
             voteCount: Type::integer($data['vote_count']),
+            accountStates: isset($data['account_states']) ? AccountState::fromArray(Type::arrayValue($data['account_states']) + ['id' => $data['id']]) : null,
+            alternativeTitles: isset($data['alternative_titles']) ? AlternativeTitle::fromArray(Type::arrayValue($data['alternative_titles']) + ['id' => $data['id']]) : null,
+            changes: isset($data['changes']) ? ChangeList::fromArray(Type::arrayValue($data['changes'])) : null,
+            credits: isset($data['credits']) ? CreditList::fromArray(Type::arrayValue($data['credits']) + ['id' => $data['id']]) : null,
+            externalIds: isset($data['external_ids']) ? ExternalIds::fromArray(Type::arrayValue($data['external_ids']) + ['id' => $data['id']]) : null,
+            images: isset($data['images']) ? ImageList::fromArray(Type::arrayValue($data['images']) + ['id' => $data['id']]) : null,
+            keywords: isset($data['keywords']) ? KeywordList::fromArray(Type::arrayValue($data['keywords']) + ['id' => $data['id']]) : null,
+            lists: isset($data['lists']) ? MediaListCollection::fromArray(Type::rows(Type::arrayValue($data['lists'])['results'] ?? null)) : null,
+            reviews: isset($data['reviews']) ? ReviewCollection::fromArray(Type::rows(Type::arrayValue($data['reviews'])['results'] ?? null)) : null,
+            translations: isset($data['translations']) ? TranslationList::fromArray(Type::arrayValue($data['translations']) + ['id' => $data['id']]) : null,
+            videos: isset($data['videos']) ? VideoCollection::fromArray(Type::rows(Type::arrayValue($data['videos'])['results'] ?? null)) : null,
+            watchProviders: isset($data['watch/providers']) ? CountryWatchProviderCollection::fromArray(Type::countryRows(Type::arrayValue($data['watch/providers'])['results'] ?? null)) : null,
+            aggregateCredits: isset($data['aggregate_credits']) ? AggregateCreditList::fromArray(Type::arrayValue($data['aggregate_credits']) + ['id' => $data['id']]) : null,
+            contentRatings: isset($data['content_ratings']) ? ContentRatingList::fromArray(Type::arrayValue($data['content_ratings']) + ['id' => $data['id']]) : null,
+            episodeGroups: isset($data['episode_groups']) ? EpisodeGroupList::fromArray(Type::arrayValue($data['episode_groups']) + ['id' => $data['id']]) : null,
+            screenedTheatrically: isset($data['screened_theatrically']) ? ScreenedEpisodeList::fromArray(Type::arrayValue($data['screened_theatrically']) + ['id' => $data['id']]) : null,
+            similar: isset($data['similar']) ? TvSeriesSummaryCollection::fromArray(Type::rows(Type::arrayValue($data['similar'])['results'] ?? null)) : null,
+            recommendations: isset($data['recommendations']) ? TvSeriesSummaryCollection::fromArray(Type::rows(Type::arrayValue($data['recommendations'])['results'] ?? null)) : null,
         );
     }
 

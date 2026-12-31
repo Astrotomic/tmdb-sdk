@@ -132,7 +132,13 @@ final class AppendToResponseTest extends TestCase
             },
         ]));
 
-        $movie = $tmdb->movies()->getDetails(550, ...MovieAppendToResponse::cases());
+        $movie = $tmdb->movies()->getDetails(
+            550,
+            MovieAppendToResponse::VIDEOS,
+            MovieAppendToResponse::CREDITS,
+            MovieAppendToResponse::EXTERNAL_IDS,
+            MovieAppendToResponse::ALTERNATIVE_TITLES,
+        );
 
         self::assertSame(550, $movie->id);
         self::assertNotNull($movie->videos);
