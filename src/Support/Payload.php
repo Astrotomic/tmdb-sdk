@@ -145,4 +145,19 @@ final class Payload
     {
         return array_map(self::integer(...), self::arrayValue($value));
     }
+
+    /**
+     * @template T of object
+     *
+     * @param  class-string<T>  $class
+     * @return T
+     */
+    public static function dto(mixed $value, string $class): object
+    {
+        if (! $value instanceof $class) {
+            throw new TypeError('Expected '.$class.', got '.get_debug_type($value));
+        }
+
+        return $value;
+    }
 }
